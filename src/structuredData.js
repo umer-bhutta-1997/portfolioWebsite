@@ -19,6 +19,7 @@ const person = {
   ],
   knowsAbout: [
     "Retrieval-augmented generation", "AI agents", "AI system design", "Document AI", "Large language models",
+    "LLM evaluation", "Fine-tuning", "Agent harnesses", "Local LLM deployment",
   ],
 };
 

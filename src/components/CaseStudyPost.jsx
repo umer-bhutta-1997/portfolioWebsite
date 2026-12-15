@@ -2,6 +2,8 @@ import { useParams, Link } from "react-router-dom";
 import { findMeta } from "../content";
 import useContent from "../useContent";
 import { blogs } from "../blogs";
+import { charts } from "../caseStudies";
+import BarChart from "./BarChart";
 import { PROJECT_MAILTO } from "../site";
 import ArticleBody from "./ArticleBody";
 import NotFound from "./NotFound";
@@ -18,7 +20,7 @@ const sectorColors = {
 
 function getSectorColor(sector) {
   const key = Object.keys(sectorColors).find((k) => sector.includes(k));
-  return key ? sectorColors[key] : "#6b7280";
+  return key ? sectorColors[key] : "#9ca3af";
 }
 
 export default function CaseStudyPost() {
@@ -29,7 +31,10 @@ export default function CaseStudyPost() {
 
   if (!meta) return <NotFound />;
 
-  const articles = blogs.filter((post) => post.caseStudy === slug).slice(0, 3);
+  const articles = blogs
+    .filter((post) => (meta.articles ? meta.articles.includes(post.slug) : post.caseStudy === slug))
+    .slice(0, 3);
+  const chart = charts[slug];
 
   return (
     <div style={{ background: "#080808", minHeight: "100vh" }}>
@@ -54,7 +59,7 @@ export default function CaseStudyPost() {
           <div className="mb-10">
             <div className="flex items-center gap-3 mb-5">
               <p className="text-xs font-semibold tracking-widest uppercase" style={{ color: "#6b7280" }}>
-                Case Study
+                {meta.kind === "project" ? "Personal project" : "Case Study"}
               </p>
               <span
                 className="text-[10px] font-bold tracking-widest uppercase px-2 py-1 rounded"
@@ -96,8 +101,8 @@ export default function CaseStudyPost() {
               ))}
             </div>
 
-            {/* Hero image */}
-            {meta.image && (
+            {/* Project covers only repeat the title, so they are kept for cards and link previews. */}
+            {meta.image && meta.kind !== "project" && (
               <div className="overflow-hidden rounded-2xl mb-10" style={{ maxHeight: 360 }}>
                 <img
                   src={meta.image}
@@ -110,6 +115,12 @@ export default function CaseStudyPost() {
 
             {/* Divider */}
             <div style={{ height: 1, background: "rgba(255,255,255,0.08)" }} />
+          </div>
+        )}
+
+        {chart && (
+          <div className="card-dark p-6 mb-10">
+            <BarChart key={slug} {...chart} />
           </div>
         )}
 

@@ -21,39 +21,19 @@ function useReveal(delay = 0) {
   return ref;
 }
 
-const stats = [
-  { num: "4+",       label: "Years Building Production AI" },
-  { num: "50+",      label: "AI Systems & Automations Delivered" },
-  { num: "15+",      label: "LLM / Vision Models Deployed" },
-  { num: "Millions", label: "Requests Processed by Systems" },
-];
-
-const techStack = [
-  { label: "Python",      color: "#3776ab" },
-  { label: "LangChain",   color: "#4ade80" },
-  { label: "LangGraph",   color: "#4ade80" },
-  { label: "OpenAI API",  color: "#74aa9c" },
-  { label: "Claude API",  color: "#d4a96a" },
-  { label: "Gemini",      color: "#4285f4" },
-  { label: "Hugging Face",color: "#ff9d00" },
-  { label: "FastAPI",     color: "#009688" },
-  { label: "Qdrant",      color: "#dc4e41" },
-  { label: "Weaviate",    color: "#00c853" },
-  { label: "vLLM",        color: "#a78bfa" },
-  { label: "Docker",      color: "#2496ed" },
-  { label: "PostgreSQL",  color: "#336791" },
-  { label: "Redis",       color: "#dc382d" },
-  { label: "AWS",         color: "#ff9900" },
-  { label: "GCP",         color: "#4285f4" },
-  { label: "PyTorch",     color: "#ee4c2c" },
+const principles = [
+  { title: "Numbers before opinions", text: "We agree on a test first, so we both know when the system is good enough." },
+  {
+    title: "The smallest model that does the job",
+    text: "When I tested five open models on my laptop, the smallest one did the everyday work and was by far the fastest.",
+  },
+  { title: "People keep the final say", text: "Anything costly or public waits for a person to approve it." },
 ];
 
 export default function About() {
   const headerRef = useReveal(0);
   const photoRef  = useReveal(0);
   const bioRef    = useReveal(100);
-  const statsRef  = useReveal(0);
-  const stackRef  = useReveal(0);
 
   return (
     <section id="about" style={{ background: "#080808", padding: "110px 0 80px" }}>
@@ -67,7 +47,7 @@ export default function About() {
             style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)", letterSpacing: "-0.03em" }}
           >
             AI engineer.<br />
-            <span className="text-gray-600">Production-first. Always.</span>
+            <span className="text-gray-500">I measure what I build.</span>
           </h2>
         </div>
 
@@ -118,39 +98,29 @@ export default function About() {
           {/* Bio + CTA */}
           <div ref={bioRef} className="reveal flex flex-col gap-6">
 
-            {/* Role pill */}
-            <div
-              className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide"
-              style={{ background: "rgba(74,222,128,0.08)", border: "1px solid rgba(74,222,128,0.2)", color: "#4ade80" }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-              AI Engineer | Building Production-Grade AI Systems
+            <div className="text-gray-300 leading-relaxed">
+              <p className="text-white font-semibold text-xl leading-snug mb-4">
+                I&apos;m Umer. I build AI systems for work that has to be right.
+              </p>
+              <p className="mb-3">
+                I&apos;ve delivered more than 50 AI systems and automations, from document processing and
+                knowledge search to agents that work inside real business software. My day job is AI
+                engineering at Autosphere.ai.
+              </p>
+              <p>
+                On my own time I train models for Kaggle, test open models on a laptop GPU, and build tools
+                for checking AI agents. I write about what I learn, including what fails.
+              </p>
             </div>
 
-            {/* Headline bio */}
-            <div>
-              <p className="text-white font-semibold text-xl leading-snug mb-4">
-                I design and build production AI systems across LLMs, RAG pipelines, computer vision, and intelligent automation.
-              </p>
-              <p className="text-gray-400 leading-relaxed text-[15px]">
-                Over the past <span className="text-white font-semibold">4+ years</span> I have delivered{" "}
-                <span className="text-white font-semibold">50+ AI solutions</span> for startups, enterprises, and internal
-                platforms — ranging from LLM-powered knowledge systems and AI agents to computer vision automation and
-                large-scale data pipelines.
-              </p>
-              <p className="text-gray-400 leading-relaxed text-[15px] mt-3">
-                My expertise spans the entire AI lifecycle:{" "}
-                <span className="text-gray-300">data ingestion, model training & fine-tuning, RAG architecture,
-                inference optimization, and scalable deployment.</span>
-              </p>
-              <p className="text-gray-400 leading-relaxed text-[15px] mt-3">
-                I specialize in building AI that is{" "}
-                <span className="text-white font-semibold">fast, reliable, and production-ready</span> — not just demos.
-                Whether it's RAG systems, autonomous AI agents, OCR pipelines, enterprise knowledge assistants, or
-                large-scale AI infrastructure, I can take an idea from{" "}
-                <span className="text-gray-300 font-medium">concept → prototype → production.</span>
-              </p>
-            </div>
+            <ul className="flex flex-col gap-4 border-t border-white/10 pt-6">
+              {principles.map(({ title, text }) => (
+                <li key={title}>
+                  <p className="text-white font-semibold">{title}</p>
+                  <p className="text-gray-400 text-sm leading-relaxed">{text}</p>
+                </li>
+              ))}
+            </ul>
 
             {/* CTA buttons */}
             <div className="flex flex-wrap gap-3">
@@ -163,52 +133,6 @@ export default function About() {
               <a href="#case-studies" className="btn-ghost inline-flex items-center gap-2">
                 View My Work
               </a>
-            </div>
-          </div>
-        </div>
-
-        {/* ── Stats ── */}
-        <div ref={statsRef} className="reveal grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-          {stats.map((s, i) => (
-            <div
-              key={i}
-              className="card-dark p-6 flex flex-col items-center text-center"
-              style={{ borderRadius: 14 }}
-            >
-              <p
-                className="font-black text-white leading-none mb-1"
-                style={{ fontSize: "clamp(2rem, 4vw, 3rem)", letterSpacing: "-0.04em" }}
-              >
-                {s.num}
-              </p>
-              <p className="text-gray-500 text-xs font-medium leading-snug mt-1">{s.label}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* ── Tech Stack Strip ── */}
-        <div ref={stackRef} className="reveal mb-12">
-          <div
-            className="card-dark px-6 py-5"
-            style={{ borderRadius: 14 }}
-          >
-            <p className="text-xs font-semibold tracking-widest uppercase text-gray-600 mb-4">
-              Tech & Tools
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {techStack.map((t, i) => (
-                <span
-                  key={i}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium"
-                  style={{
-                    background: `${t.color}10`,
-                    border: `1px solid ${t.color}30`,
-                    color: t.color,
-                  }}
-                >
-                  {t.label}
-                </span>
-              ))}
             </div>
           </div>
         </div>

@@ -1,5 +1,119 @@
 [
   {
+    "title": "Choosing a Local LLM for a 6 GB GPU: Five Models Tested",
+    "slug": "local-llm-benchmark-story-factory",
+    "description": "I benchmarked five open models on a 6 GB laptop GPU, then built a fully local pipeline that writes, illustrates and narrates short videos.",
+    "summary": "A pipeline that writes, illustrates and narrates short videos on one laptop. I tested five open models on its real tasks before choosing.",
+    "metaDescription": "Five local LLMs tested on a 6 GB laptop GPU: speed, memory and output quality for Gemma 4, Qwen 3.5 and gpt-oss, and which one I chose.",
+    "sector": "Local model infrastructure",
+    "stack": [
+      "Ollama",
+      "Quantization",
+      "ComfyUI",
+      "FastAPI",
+      "Pydantic"
+    ],
+    "date": "2026-11-10",
+    "articles": [
+      "how-to-design-an-ai-system",
+      "ai-system-architecture-basics"
+    ],
+    "kind": "project",
+    "image": "/covers/local-llm-benchmark-story-factory.jpg"
+  },
+  {
+    "title": "Fine-Tuning an LLM to Detect Which AI Wrote a Text",
+    "slug": "kaggle-name-that-llm-fine-tuning",
+    "description": "Training Qwen3 models for a Kaggle competition with 18 possible authors: what raised the score from 0.417 to 0.613, what didn't, and what it taught me about evaluation.",
+    "summary": "A Kaggle competition: name which of 18 models wrote a passage. Better training data moved the score far more than longer training.",
+    "metaDescription": "How I fine-tuned Qwen3 with LoRA for Kaggle's Name That LLM: what raised the score from 0.417 to 0.613, what failed, and lessons on evaluation.",
+    "sector": "Model training",
+    "stack": [
+      "PyTorch",
+      "LoRA",
+      "Qwen3",
+      "4-bit training",
+      "Multi-GPU"
+    ],
+    "date": "2026-12-04",
+    "articles": [
+      "fine-tuning-2026-qlora-unsloth",
+      "fine-tuning-vs-in-context"
+    ],
+    "kind": "project",
+    "image": "/covers/kaggle-name-that-llm-fine-tuning.jpg"
+  },
+  {
+    "title": "DbugAI: Evaluation and Monitoring for AI Agents",
+    "slug": "ai-agent-evaluation-observability-platform",
+    "description": "A self-hosted platform that records what an AI agent did, scores the result, and turns failures into test cases.",
+    "summary": "A self-hosted platform that records what an agent did, scores the result and turns failures into test cases.",
+    "metaDescription": "How I built a self-hosted platform to trace, score and test AI agents, with LLM-as-judge checks, code checks, datasets and human review.",
+    "sector": "Evaluation",
+    "stack": [
+      "FastAPI",
+      "LLM-as-judge",
+      "React",
+      "WebSockets",
+      "Python SDK"
+    ],
+    "date": "2026-05-05",
+    "figures": [
+      {
+        "value": "10",
+        "label": "built-in checks"
+      },
+      {
+        "value": "53/53",
+        "label": "end-to-end tests passing"
+      },
+      {
+        "value": "2",
+        "label": "bugs those tests caught"
+      }
+    ],
+    "articles": [
+      "llm-system-evaluation-production"
+    ],
+    "kind": "project",
+    "image": "/covers/ai-agent-evaluation-observability-platform.jpg"
+  },
+  {
+    "title": "Multi-Agent Harness Lab: Five Agent Designs, No Framework",
+    "slug": "multi-agent-harness-lab",
+    "description": "An agent harness written from scratch, running five multi-agent designs: review loops, debate, assembly line, parallel research, and split and merge.",
+    "summary": "An agent harness written from scratch, with five multi-agent designs to compare. The code is public on GitHub.",
+    "metaDescription": "An agent harness built from scratch without LangChain, with five multi-agent designs: review loops, debate, pipelines and parallel agents.",
+    "sector": "Agent harnesses",
+    "stack": [
+      "TypeScript",
+      "Next.js",
+      "OpenAI API",
+      "Streaming"
+    ],
+    "date": "2026-03-01",
+    "figures": [
+      {
+        "value": "5",
+        "label": "agent designs"
+      },
+      {
+        "value": "32",
+        "label": "agent roles in total"
+      },
+      {
+        "value": "0",
+        "label": "agent frameworks used"
+      }
+    ],
+    "articles": [
+      "ai-workflow-vs-ai-agent",
+      "langgraph-101-building-stateful-ai-workflows-in-python"
+    ],
+    "kind": "project",
+    "image": "/covers/multi-agent-harness-lab.jpg"
+  },
+  {
     "title": "Building an AI Sales Concierge for Luxury Watch Buying & Selling",
     "slug": "ai-sales-concierge-luxury-watches",
     "description": "Designed a domain-aware conversational AI concierge that helps buyers navigate luxury watch inventory and assists sellers in crafting stronger listings — combining retrieval, reasoning, and guided dialogue.",

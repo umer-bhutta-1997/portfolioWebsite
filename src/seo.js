@@ -16,9 +16,9 @@ const staticPages = {
       "Practical guides to AI system design, RAG, AI agents, prompt engineering and fine-tuning. New to AI architecture? Start with the five-part beginner series.",
   },
   "/case-studies": {
-    title: `AI Case Studies | ${NAME}`,
+    title: `AI Case Studies & Projects | ${NAME}`,
     description:
-      "Case studies on enterprise RAG, AI agents, document OCR, vision-based automation and LLM infrastructure.",
+      "Case studies and projects on enterprise RAG, AI agents, document OCR, LLM evaluation, fine-tuning and running models locally.",
   },
   "/projects/autocoder": {
     title: `Autocoder | ${NAME}`,

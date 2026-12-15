@@ -14,9 +14,10 @@ function Navbar() {
   const navLinks = [
     { href: "/#services", label: "Services" },
     { href: "/case-studies", label: "Case Studies" },
+    { href: "/#projects", label: "Projects" },
+    { href: "/#skills", label: "Skills" },
     { href: "/blogs", label: "Blog" },
     { href: "/#about", label: "About" },
-    { href: "/#experience", label: "Experience" },
     { href: "/#contact", label: "Contact" },
   ];
 
@@ -49,7 +50,7 @@ function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-1">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -65,7 +66,7 @@ function Navbar() {
         <a
           href="/UmerBhutta_AL_NLP_resume.pdf"
           download="Muhammad-Umer-Bhutta-Resume.pdf"
-          className="hidden md:flex items-center gap-2 btn-ghost text-sm py-2 px-4"
+          className="hidden lg:flex items-center gap-2 btn-ghost text-sm py-2 px-4"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -78,7 +79,7 @@ function Navbar() {
         {/* Mobile Menu Toggle */}
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden flex flex-col gap-1.5 p-2 group"
+          className="lg:hidden flex flex-col gap-1.5 p-2 group"
           aria-label="Toggle menu"
           aria-expanded={isMobileMenuOpen}
         >
@@ -97,7 +98,7 @@ function Navbar() {
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div
-          className="md:hidden border-t"
+          className="lg:hidden border-t"
           style={{ borderColor: "rgba(255,255,255,0.07)", background: "rgba(8,8,8,0.97)" }}
         >
           <nav className="max-w-6xl mx-auto px-5 py-4 flex flex-col gap-1">

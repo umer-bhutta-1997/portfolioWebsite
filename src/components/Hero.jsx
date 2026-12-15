@@ -14,9 +14,10 @@ export default function Hero() {
   const [experience] = useState(yearsOfExperience);
 
   const facts = [
-    { title: `${experience}+ years in AI engineering`, detail: "Currently at Autosphere.ai" },
-    { title: "Master's in Artificial Intelligence", detail: "FAST-NUCES, Islamabad" },
-    { title: "Based in Pakistan", detail: "Working remotely worldwide" },
+    { value: `${experience}+`, label: "years in AI engineering" },
+    { value: "50+", label: "AI systems and automations delivered" },
+    { value: "15+", label: "language and vision models deployed" },
+    { value: "Master's", label: "in Artificial Intelligence, FAST-NUCES" },
   ];
 
   return (
@@ -62,8 +63,8 @@ export default function Hero() {
             className="mt-6 text-gray-300 leading-relaxed max-w-2xl"
             style={{ fontSize: "clamp(1rem, 2vw, 1.2rem)" }}
           >
-            I help teams replace slow manual work with AI systems they can trust: assistants that cite their
-            sources, documents turned into clean data, and automation that asks for help when it is unsure.
+            I help teams replace slow manual work with AI they can trust. I build the system, then measure
+            how well it works before anyone depends on it.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -72,14 +73,14 @@ export default function Hero() {
           </div>
         </div>
 
-        <ul className="mt-14 pt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-white/10">
-          {facts.map(({ title, detail }) => (
-            <li key={title}>
-              <p className="text-white text-sm font-medium">{title}</p>
-              <p className="text-gray-400 text-sm">{detail}</p>
-            </li>
+        <dl className="mt-14 pt-6 grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/10">
+          {facts.map(({ value, label }) => (
+            <div key={label} className="flex flex-col-reverse justify-end">
+              <dt className="text-gray-400 text-sm leading-snug mt-1">{label}</dt>
+              <dd className="text-white font-black text-3xl md:text-4xl tracking-tight">{value}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </div>
     </section>
   );

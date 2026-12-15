@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import caseStudies from "../case_studies/case_studies.json";
+import { productionWork as caseStudies } from "../caseStudies";
 
 function useReveal(delay = 0) {
   const ref = useRef(null);
