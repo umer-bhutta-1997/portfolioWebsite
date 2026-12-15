@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { PROJECT_MAILTO } from "../site";
 
 function useReveal() {
   const ref = useRef(null);
@@ -36,10 +37,10 @@ export default function Contact() {
             Build AI.{" "}
             <span className="text-gray-600">Together.</span>
           </h2>
-          <p className="mt-6 text-gray-500 text-base max-w-xl leading-relaxed">
-            Looking to build an AI system, integrate LLMs into your product, or
-            hire a dedicated AI engineer? Let's talk.
+          <p className="mt-6 mb-6 text-gray-300 text-base max-w-xl leading-relaxed">
+            Tell me what problem you want to solve, what data or tools you have today, and when you need it.
           </p>
+          <a href={PROJECT_MAILTO} className="btn-white">Discuss your project</a>
         </div>
 
         {/* Contact columns */}

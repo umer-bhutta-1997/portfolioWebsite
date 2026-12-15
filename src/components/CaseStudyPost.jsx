@@ -1,10 +1,9 @@
 import { useParams, Link } from "react-router-dom";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import rehypeHighlight from "rehype-highlight";
-import "highlight.js/styles/github-dark.css";
 import { findMeta } from "../content";
 import useContent from "../useContent";
+import { blogs } from "../blogs";
+import { PROJECT_MAILTO } from "../site";
+import ArticleBody from "./ArticleBody";
 import NotFound from "./NotFound";
 
 const sectorColors = {
@@ -29,6 +28,8 @@ export default function CaseStudyPost() {
   const accentColor = meta ? getSectorColor(meta.sector) : "#6b7280";
 
   if (!meta) return <NotFound />;
+
+  const articles = blogs.filter((post) => post.caseStudy === slug).slice(0, 3);
 
   return (
     <div style={{ background: "#080808", minHeight: "100vh" }}>
@@ -121,34 +122,20 @@ export default function CaseStudyPost() {
             />
           </div>
         ) : (
-          <article
-            className="prose prose-invert max-w-none"
-            style={{
-              "--tw-prose-body": "#a1a1aa",
-              "--tw-prose-headings": "#ffffff",
-              "--tw-prose-lead": "#a1a1aa",
-              "--tw-prose-links": "#ffffff",
-              "--tw-prose-bold": "#ffffff",
-              "--tw-prose-counters": "#6b7280",
-              "--tw-prose-bullets": "#4b5563",
-              "--tw-prose-hr": "rgba(255,255,255,0.08)",
-              "--tw-prose-quotes": "#a1a1aa",
-              "--tw-prose-quote-borders": "rgba(255,255,255,0.15)",
-              "--tw-prose-captions": "#6b7280",
-              "--tw-prose-code": "#e2e8f0",
-              "--tw-prose-pre-code": "#e2e8f0",
-              "--tw-prose-pre-bg": "#111111",
-              "--tw-prose-th-borders": "rgba(255,255,255,0.1)",
-              "--tw-prose-td-borders": "rgba(255,255,255,0.06)",
-            }}
-          >
-            <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
-              rehypePlugins={[rehypeHighlight]}
-            >
-              {content}
-            </ReactMarkdown>
-          </article>
+          <ArticleBody content={content} />
+        )}
+
+        {articles.length > 0 && (
+          <nav aria-label="Related articles" className="mt-16">
+            <h2 className="text-white font-bold text-xl mb-4">Related articles</h2>
+            <div className="flex flex-col gap-3">
+              {articles.map((post) => (
+                <Link key={post.slug} to={`/blogs/${post.slug}`} className="card-dark p-5 block text-white font-semibold text-sm">
+                  {post.title}
+                </Link>
+              ))}
+            </div>
+          </nav>
         )}
 
         {/* Bottom nav */}
@@ -158,7 +145,7 @@ export default function CaseStudyPost() {
           </p>
           <div className="flex flex-wrap gap-3">
             <a
-              href="mailto:bhutta.umer65@gmail.com"
+              href={PROJECT_MAILTO}
               className="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg transition-all duration-200"
               style={{ background: "#ffffff", color: "#000000" }}
               onMouseEnter={(e) => (e.currentTarget.style.background = "#e5e7eb")}

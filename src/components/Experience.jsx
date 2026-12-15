@@ -62,6 +62,11 @@ const experiences = [
   },
 ];
 
+const education = [
+  { degree: "Master's in Artificial Intelligence", school: "FAST-NUCES, Islamabad", period: "2021 — 2023" },
+  { degree: "Bachelor of Electrical Engineering (Telecom)", school: "NUST, Islamabad", period: "2015 — 2019" },
+];
+
 export default function Experience() {
   return (
     <section id="experience" style={{ background: "#080808", padding: "100px 0" }}>
@@ -136,6 +141,17 @@ export default function Experience() {
                   ))}
                 </div>
               </div>
+            </div>
+          ))}
+        </div>
+
+        <h2 className="text-white font-black text-2xl sm:text-3xl mb-6 tracking-tight">Education</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {education.map((item) => (
+            <div key={item.degree} className="card-dark p-6">
+              <h3 className="text-white font-bold mb-1">{item.degree}</h3>
+              <p className="text-gray-400 text-sm">{item.school}</p>
+              <p className="text-gray-400 text-sm font-mono mt-2">{item.period}</p>
             </div>
           ))}
         </div>

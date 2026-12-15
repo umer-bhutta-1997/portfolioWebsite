@@ -2,8 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
+import LatestPosts from "./components/LatestPosts";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Experience from "./components/Experience";
@@ -29,14 +28,12 @@ function App() {
           element={
             <>
               <Hero />
-              <About />
-              <Skills />
-              <Experience />
-              <Services />
-              <Projects />
               <CaseStudiesPreview />
+              <Services />
+              <About />
+              <Experience />
+              <LatestPosts />
               <Contact />
-              <Footer />
             </>
           }
         />
@@ -47,6 +44,7 @@ function App() {
         <Route path="/case-studies/:slug" element={<CaseStudyPost />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <Footer />
     </div>
   );
 }

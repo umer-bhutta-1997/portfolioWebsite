@@ -1,5 +1,6 @@
 import blogs from "./blogs_posts/blogs.json";
 import caseStudies from "./case_studies/case_studies.json";
+import { stripLeadingTitle } from "./markdown";
 
 const files = {
   ...import.meta.glob("/src/blogs_posts/*.md", { query: "?raw", import: "default" }),
@@ -25,7 +26,7 @@ export function getLoadedContent(collection, slug) {
 export async function loadContent(collection, slug) {
   const key = `${collection}/${slug}`;
   if (!cache.has(key)) {
-    cache.set(key, await files[`${collections[collection].dir}/${slug}.md`]());
+    cache.set(key, stripLeadingTitle(await files[`${collections[collection].dir}/${slug}.md`]()));
   }
   return cache.get(key);
 }

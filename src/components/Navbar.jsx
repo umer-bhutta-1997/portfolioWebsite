@@ -12,14 +12,12 @@ function Navbar() {
   }, []);
 
   const navLinks = [
-    { href: "/#about", label: "About" },
-    { href: "/#projects", label: "Work" },
-    { href: "/#skills", label: "Stack" },
-    { href: "/#experience", label: "Experience" },
     { href: "/#services", label: "Services" },
-    { href: "/#contact", label: "Contact" },
-    { href: "/blogs", label: "Blogs" },
     { href: "/case-studies", label: "Case Studies" },
+    { href: "/blogs", label: "Blog" },
+    { href: "/#about", label: "About" },
+    { href: "/#experience", label: "Experience" },
+    { href: "/#contact", label: "Contact" },
   ];
 
   return (
@@ -82,6 +80,7 @@ function Navbar() {
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="md:hidden flex flex-col gap-1.5 p-2 group"
           aria-label="Toggle menu"
+          aria-expanded={isMobileMenuOpen}
         >
           <span
             className={`block w-5 h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? "rotate-45 translate-y-2" : ""}`}

@@ -1,138 +1,224 @@
 [
-    {
-      "title": "Ultimate Step-by-Step Guide to Building a RAG Chatbot from Scratch",
-      "slug": "ultimate-step-by-step-guide-rag-chatbot",
-      "description": "Learn how to build a powerful Retrieval-Augmented Generation (RAG) chatbot from scratch with our step-by-step guide, using Python, FAISS, and the OpenAI API.",
-      "author": "Muhammad Umer Bhutta",
-      "date": "2025-05-07",
-      "image": "/blog_image_1.jpg"
-    },
-    {
-      "title": "Prompt Engineering 101: Best Practices for Crafting Effective Queries",
-      "slug": "prompt-engineering-101",
-      "description": "Master prompt engineering for GPT-4, LLaMA 3, and Gemma with practical techniques—from zero-shot and few-shot to chain-of-thought and role-based prompting—illustrated with examples and visual guides.",
-      "author": "Muhammad Umer Bhutta",
-      "date": "2025-05-07",
-      "image": "/prompt-engineering-101.jpg"
-    },
-    {
-      "title": "Fine-Tuning vs. In-Context Learning: Customizing LLMs for Your Workflow",
-      "slug": "fine-tuning-vs-in-context",
-      "description": "Compare approaches for tailoring models to your domain—including full fine-tuning, parameter-efficient tuning (LoRA), and prompt-based methods—with real healthcare use cases and practical trade-offs.",
-      "author": "Muhammad Umer Bhutta",
-      "date": "2025-05-07",
-      "image": "/fine-tuning-vs-in-context.jpg"
-    },
-    {
-      "title": "Introduction to LangChain: Building Blocks for LLM Applications",
-      "slug": "introduction-to-langchain-llm-applications",
-      "description": "Learn LangChain's essential building blocks like chains, prompt templates, and memory, and build a conversational RAG system using Python, Hugging Face, and open-source LLMs like Llama 3.",
-      "author": "Muhammad Umer Bhutta",
-      "date": "2025-05-24",
-      "image": "/langchain-intro.jpg"
-    },
-    {
-      "title": "LangGraph 101: Building Stateful AI Workflows in Python",
-      "slug": "langgraph-101-building-stateful-ai-workflows-in-python",
-      "description": "A beginner-friendly guide to LangGraph, covering Python building blocks, core concepts like state, nodes, edges, conditional logic, tools, and messages for building stateful AI agent workflows on top of LangChain.",
-      "author": "Muhammad Umer Bhutta",
-      "date": "2025-06-11",
-      "image": "/langgraph-101.jpg"
-    },
-    {
-      "title": "GPT-5.4: Inside OpenAI's Most Powerful Unified AI Model",
-      "slug": "gpt-5-unified-ai-powerhouse",
-      "description": "GPT-5.4 merges coding prowess with deep reasoning into one unified model — routing to the right capability automatically. Timeline of GPT-5 through 5.4, deprecations, benchmark scores, and migration guide.",
-      "author": "Muhammad Umer Bhutta",
-      "date": "2026-03-02",
-      "image": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      "title": "Claude 4.5: Anthropic's Agentic AI That Works Autonomously for Hours",
-      "slug": "claude-45-agentic-ai-hours",
-      "description": "Claude Sonnet 4.5 holds the #1 SWE-bench score at 77.2%, maintained focus for 30+ hours on complex tasks, and Anthropic's new Agent SDK lets you build persistent AI employees. Here's everything you need to know.",
-      "author": "Muhammad Umer Bhutta",
-      "date": "2026-03-03",
-      "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      "title": "Gemini 2.5: Google's Thinking Model and the New Frontier of AI Reasoning",
-      "slug": "gemini-25-thinking-models",
-      "description": "Gemini 2.5 doesn't just answer questions — it thinks about them first. Thinking budget control, 2M token context, Deep Think mode, IMO gold-medal mathematics, and how it's hitting 21.5% market share.",
-      "author": "Muhammad Umer Bhutta",
-      "date": "2026-03-04",
-      "image": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      "title": "MCP: The Universal Standard That's Become the 'Internet' for AI Agents",
-      "slug": "mcp-protocol-ai-agents-standard",
-      "description": "15 months after Anthropic introduced it, the Model Context Protocol has 10,000+ servers and 97M monthly SDK downloads. Complete guide to building MCP servers, connecting tools, and the Linux Foundation governance.",
-      "author": "Muhammad Umer Bhutta",
-      "date": "2026-03-05",
-      "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      "title": "Agentic AI in 2026: From Chatbots to Autonomous Digital Workers",
-      "slug": "agentic-ai-2026-autonomous-workers",
-      "description": "The benchmark wars are over — now comes deployment reality. Multi-agent orchestration patterns, the reliability problem, governance frameworks, and the 7 key trends defining agentic AI in 2026.",
-      "author": "Muhammad Umer Bhutta",
-      "date": "2026-03-06",
-      "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      "title": "The LLM Landscape in 2026: A Practical Guide to Choosing the Right Model",
-      "slug": "llm-landscape-2026-choosing-the-right-model",
-      "description": "GPT-5.4 vs Claude Sonnet 4.5 vs Gemini 2.5 Pro vs Qwen 3.5 vs Mistral Large 3 — head-to-head benchmarks, cost calculator, and a practical decision framework for picking the right model for every use case.",
-      "author": "Muhammad Umer Bhutta",
-      "date": "2026-03-07",
-      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      "title": "RAG in 2026: Advanced Techniques Every AI Engineer Must Know",
-      "slug": "rag-advanced-techniques-2026",
-      "description": "Hybrid search, reranking with Cohere, GraphRAG for relationship queries, and agentic RAG with model-controlled retrieval. The complete advanced RAG stack for production systems in 2026.",
-      "author": "Muhammad Umer Bhutta",
-      "date": "2026-03-08",
-      "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      "title": "Yann LeCun's AMI Labs Raises $1.03B: What It Means for the Future of AI",
-      "slug": "yann-lecun-ami-labs-billion-raise",
-      "description": "The father of deep learning just raised the largest AI seed round in history — and he's betting against current LLMs. Deep dive into LeCun's JEPA framework, world models, and why this is the most interesting bet in AI today.",
-      "author": "Muhammad Umer Bhutta",
-      "date": "2026-03-09",
-      "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      "title": "Fine-Tuning LLMs in 2026: QLoRA, Unsloth & the New Efficiency Frontier",
-      "slug": "fine-tuning-2026-qlora-unsloth",
-      "description": "QLoRA cut fine-tuning costs by 10x. Unsloth made it 5x faster with 70% less VRAM. The complete 2026 guide to fine-tuning Llama 3.3, Mistral, and Qwen models — including DPO and serving with vLLM.",
-      "author": "Muhammad Umer Bhutta",
-      "date": "2026-03-10",
-      "image": "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      "title": "Apple Reinvents Siri: Gemini 1.2T, On-Screen Awareness & the AI Assistant War",
-      "slug": "apple-siri-reimagined-2026",
-      "description": "The new Siri powered by Google's 1.2T parameter Gemini model lands with iOS 26.4. Full breakdown of on-screen awareness, cross-app intelligence, Private Cloud Compute privacy, and what it means for developers.",
-      "author": "Muhammad Umer Bhutta",
-      "date": "2026-03-11",
-      "image": "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      "title": "OpenAI Acquires Promptfoo: Why AI Security & Evaluation Just Got a Massive Upgrade",
-      "slug": "openai-acquires-promptfoo-ai-security",
-      "description": "OpenAI acquired the most popular AI red-teaming framework — and it stays open source. Learn how to use Promptfoo to test, evaluate, and secure your LLM systems with automated red-teaming and CI/CD integration.",
-      "author": "Muhammad Umer Bhutta",
-      "date": "2026-03-12",
-      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      "title": "AI Legislation in 2026: What Every AI Engineer Needs to Know",
-      "slug": "ai-legislation-regulation-2026",
-      "description": "EU AI Act enforcement, Washington's HB 1170 & HB 2225, Anthropic's DoD lawsuit — the complete breakdown of AI laws now in effect and what they mean for systems you're building today.",
-      "author": "Muhammad Umer Bhutta",
-      "date": "2026-03-13",
-      "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80"
-    }
-  ]
+  {
+    "title": "Ultimate Step-by-Step Guide to Building a RAG Chatbot from Scratch",
+    "slug": "ultimate-step-by-step-guide-rag-chatbot",
+    "description": "Learn how to build a powerful Retrieval-Augmented Generation (RAG) chatbot from scratch with our step-by-step guide, using Python, FAISS, and the OpenAI API.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2025-05-07",
+    "image": "/blog_image_1.jpg",
+    "topic": "RAG",
+    "caseStudy": "enterprise-rag-knowledge-search"
+  },
+  {
+    "title": "Prompt Engineering 101: Best Practices for Crafting Effective Queries",
+    "slug": "prompt-engineering-101",
+    "description": "Master prompt engineering for GPT-4, LLaMA 3, and Gemma with practical techniques—from zero-shot and few-shot to chain-of-thought and role-based prompting—illustrated with examples and visual guides.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2025-05-07",
+    "image": "/prompt-engineering-101.jpg",
+    "topic": "LLM Basics",
+    "metaDescription": "Learn prompt engineering with clear examples: zero-shot, few-shot, chain-of-thought and role prompts, plus how to choose the right technique."
+  },
+  {
+    "title": "Fine-Tuning vs. In-Context Learning: Customizing LLMs for Your Workflow",
+    "slug": "fine-tuning-vs-in-context",
+    "description": "Compare approaches for tailoring models to your domain—including full fine-tuning, parameter-efficient tuning (LoRA), and prompt-based methods—with real healthcare use cases and practical trade-offs.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2025-05-07",
+    "image": "/fine-tuning-vs-in-context.jpg",
+    "topic": "Fine-Tuning",
+    "metaDescription": "Fine-tuning, LoRA or in-context learning? Compare the cost, data needs and trade-offs of each way to customize an LLM, with healthcare examples."
+  },
+  {
+    "title": "Introduction to LangChain: Building Blocks for LLM Applications",
+    "slug": "introduction-to-langchain-llm-applications",
+    "description": "Learn LangChain's essential building blocks like chains, prompt templates, and memory, and build a conversational RAG system using Python, Hugging Face, and open-source LLMs like Llama 3.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2025-05-24",
+    "image": "/langchain-intro.jpg",
+    "topic": "LLM Basics",
+    "metaDescription": "Learn LangChain's building blocks, including chains, prompt templates and memory, then build a conversational RAG app in Python."
+  },
+  {
+    "title": "LangGraph 101: Building Stateful AI Workflows in Python",
+    "slug": "langgraph-101-building-stateful-ai-workflows-in-python",
+    "description": "A beginner-friendly guide to LangGraph, covering Python building blocks, core concepts like state, nodes, edges, conditional logic, tools, and messages for building stateful AI agent workflows on top of LangChain.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2025-06-11",
+    "image": "/langgraph-101.jpg",
+    "topic": "AI Agents",
+    "caseStudy": "multi-agent-ai-workflow-systems",
+    "metaDescription": "A beginner's LangGraph tutorial in Python covering state, nodes, edges, conditional logic, tools and messages for stateful AI workflows."
+  },
+  {
+    "title": "GPT-5.4: Inside OpenAI's Most Powerful Unified AI Model",
+    "slug": "gpt-5-unified-ai-powerhouse",
+    "description": "GPT-5.4 merges coding prowess with deep reasoning into one unified model — routing to the right capability automatically. Timeline of GPT-5 through 5.4, deprecations, benchmark scores, and migration guide.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2026-03-02",
+    "image": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?auto=format&fit=crop&w=800&q=80",
+    "topic": "AI News"
+  },
+  {
+    "title": "Claude 4.5: Anthropic's Agentic AI That Works Autonomously for Hours",
+    "slug": "claude-45-agentic-ai-hours",
+    "description": "Claude Sonnet 4.5 holds the #1 SWE-bench score at 77.2%, maintained focus for 30+ hours on complex tasks, and Anthropic's new Agent SDK lets you build persistent AI employees. Here's everything you need to know.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2026-03-03",
+    "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80",
+    "topic": "AI News"
+  },
+  {
+    "title": "Gemini 2.5: Google's Thinking Model and the New Frontier of AI Reasoning",
+    "slug": "gemini-25-thinking-models",
+    "description": "Gemini 2.5 doesn't just answer questions — it thinks about them first. Thinking budget control, 2M token context, Deep Think mode, IMO gold-medal mathematics, and how it's hitting 21.5% market share.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2026-03-04",
+    "image": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=800&q=80",
+    "topic": "AI News"
+  },
+  {
+    "title": "MCP: The Universal Standard That's Become the 'Internet' for AI Agents",
+    "slug": "mcp-protocol-ai-agents-standard",
+    "description": "15 months after Anthropic introduced it, the Model Context Protocol has 10,000+ servers and 97M monthly SDK downloads. Complete guide to building MCP servers, connecting tools, and the Linux Foundation governance.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2026-03-05",
+    "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80",
+    "topic": "AI Agents",
+    "caseStudy": "multi-agent-ai-workflow-systems",
+    "metaDescription": "What the Model Context Protocol (MCP) is, how it connects AI agents to tools and data, and how to build your own MCP server."
+  },
+  {
+    "title": "Agentic AI in 2026: From Chatbots to Autonomous Digital Workers",
+    "slug": "agentic-ai-2026-autonomous-workers",
+    "description": "The benchmark wars are over — now comes deployment reality. Multi-agent orchestration patterns, the reliability problem, governance frameworks, and the 7 key trends defining agentic AI in 2026.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2026-03-06",
+    "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80",
+    "topic": "AI Agents",
+    "caseStudy": "multi-agent-ai-workflow-systems",
+    "metaDescription": "How agentic AI works in practice: multi-agent orchestration patterns, the reliability problem, governance, and the trends shaping 2026."
+  },
+  {
+    "title": "The LLM Landscape in 2026: A Practical Guide to Choosing the Right Model",
+    "slug": "llm-landscape-2026-choosing-the-right-model",
+    "description": "GPT-5.4 vs Claude Sonnet 4.5 vs Gemini 2.5 Pro vs Qwen 3.5 vs Mistral Large 3 — head-to-head benchmarks, cost calculator, and a practical decision framework for picking the right model for every use case.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2026-03-07",
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
+    "topic": "AI News"
+  },
+  {
+    "title": "RAG in 2026: Advanced Techniques Every AI Engineer Must Know",
+    "slug": "rag-advanced-techniques-2026",
+    "description": "Hybrid search, reranking with Cohere, GraphRAG for relationship queries, and agentic RAG with model-controlled retrieval. The complete advanced RAG stack for production systems in 2026.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2026-03-08",
+    "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80",
+    "topic": "RAG",
+    "caseStudy": "enterprise-rag-knowledge-search",
+    "metaDescription": "Go beyond basic RAG with hybrid search, reranking, GraphRAG and agentic retrieval. Code examples for building a production RAG system."
+  },
+  {
+    "title": "Yann LeCun's AMI Labs Raises $1.03B: What It Means for the Future of AI",
+    "slug": "yann-lecun-ami-labs-billion-raise",
+    "description": "The father of deep learning just raised the largest AI seed round in history — and he's betting against current LLMs. Deep dive into LeCun's JEPA framework, world models, and why this is the most interesting bet in AI today.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2026-03-09",
+    "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+    "topic": "AI News"
+  },
+  {
+    "title": "Fine-Tuning LLMs in 2026: QLoRA, Unsloth & the New Efficiency Frontier",
+    "slug": "fine-tuning-2026-qlora-unsloth",
+    "description": "QLoRA cut fine-tuning costs by 10x. Unsloth made it 5x faster with 70% less VRAM. The complete 2026 guide to fine-tuning Llama 3.3, Mistral, and Qwen models — including DPO and serving with vLLM.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2026-03-10",
+    "image": "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=800&q=80",
+    "topic": "Fine-Tuning",
+    "caseStudy": "llm-infrastructure-inference-evaluation",
+    "metaDescription": "A practical guide to fine-tuning open LLMs with QLoRA and Unsloth, including data preparation, DPO and serving the result with vLLM."
+  },
+  {
+    "title": "Apple Reinvents Siri: Gemini 1.2T, On-Screen Awareness & the AI Assistant War",
+    "slug": "apple-siri-reimagined-2026",
+    "description": "The new Siri powered by Google's 1.2T parameter Gemini model lands with iOS 26.4. Full breakdown of on-screen awareness, cross-app intelligence, Private Cloud Compute privacy, and what it means for developers.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2026-03-11",
+    "image": "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=800&q=80",
+    "topic": "AI News"
+  },
+  {
+    "title": "OpenAI Acquires Promptfoo: Why AI Security & Evaluation Just Got a Massive Upgrade",
+    "slug": "openai-acquires-promptfoo-ai-security",
+    "description": "OpenAI acquired the most popular AI red-teaming framework — and it stays open source. Learn how to use Promptfoo to test, evaluate, and secure your LLM systems with automated red-teaming and CI/CD integration.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2026-03-12",
+    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
+    "topic": "AI News"
+  },
+  {
+    "title": "AI Legislation in 2026: What Every AI Engineer Needs to Know",
+    "slug": "ai-legislation-regulation-2026",
+    "description": "EU AI Act enforcement, Washington's HB 1170 & HB 2225, Anthropic's DoD lawsuit — the complete breakdown of AI laws now in effect and what they mean for systems you're building today.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2026-03-13",
+    "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80",
+    "topic": "AI News"
+  },
+  {
+    "title": "AI System Architecture Basics: The 7 Building Blocks",
+    "slug": "ai-system-architecture-basics",
+    "description": "Learn the seven building blocks of an LLM application, from orchestration and context to guardrails and evaluation, and which ones you need on day one.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2026-12-15",
+    "image": "/covers/ai-system-architecture-basics.jpg",
+    "topic": "System Design",
+    "seriesPart": 1,
+    "caseStudy": "enterprise-rag-knowledge-search"
+  },
+  {
+    "title": "How to Design an AI System: A 7-Step Beginner's Guide",
+    "slug": "how-to-design-an-ai-system",
+    "description": "A beginner's guide to AI system design in seven steps: define the job, check the data, choose a pattern, plan for failure and estimate cost. Template included.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2026-12-15",
+    "image": "/covers/how-to-design-an-ai-system.jpg",
+    "topic": "System Design",
+    "seriesPart": 2,
+    "caseStudy": "government-directive-intelligence-rag"
+  },
+  {
+    "title": "AI Workflow vs AI Agent: How to Choose the Right One",
+    "slug": "ai-workflow-vs-ai-agent",
+    "description": "The difference between an AI workflow and an AI agent, why extra steps hurt reliability, and five questions that help you choose. With Python examples.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2026-12-15",
+    "image": "/covers/ai-workflow-vs-ai-agent.jpg",
+    "topic": "System Design",
+    "seriesPart": 3,
+    "caseStudy": "multi-agent-ai-workflow-systems"
+  },
+  {
+    "title": "Document AI System Design: From Scanned PDF to Trusted Data",
+    "slug": "document-ai-system-design",
+    "description": "Design a document AI pipeline step by step: OCR, layout, field extraction, validation in code and human review. Includes Python examples and a diagram.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2026-12-15",
+    "image": "/covers/document-ai-system-design.jpg",
+    "topic": "System Design",
+    "seriesPart": 4,
+    "caseStudy": "document-intelligence-ocr-pipeline"
+  },
+  {
+    "title": "From Demo to Production: How to Evaluate LLM Systems",
+    "slug": "llm-system-evaluation-production",
+    "description": "Take an LLM system from demo to production with a small test set, automatic scoring, request logging, cost control and a gradual release. Checklist included.",
+    "author": "Muhammad Umer Bhutta",
+    "date": "2026-12-15",
+    "image": "/covers/llm-system-evaluation-production.jpg",
+    "topic": "System Design",
+    "seriesPart": 5,
+    "caseStudy": "llm-infrastructure-inference-evaluation"
+  }
+]

@@ -11,9 +11,9 @@ const staticPages = {
       "Muhammad Umer Bhutta is an AI engineer building production RAG systems, LLM agents, document intelligence and automation. Available for remote projects.",
   },
   "/blogs": {
-    title: `AI Engineering Articles | ${NAME}`,
+    title: `AI System Design, RAG & Agents Guides | ${NAME}`,
     description:
-      "Practical articles on RAG, LLM agents, fine-tuning, prompt engineering and building production AI systems.",
+      "Practical guides to AI system design, RAG, AI agents, prompt engineering and fine-tuning. New to AI architecture? Start with the five-part beginner series.",
   },
   "/case-studies": {
     title: `AI Case Studies | ${NAME}`,
@@ -35,7 +35,7 @@ const notFound = {
 
 export function getPageMeta(pathname) {
   const path = pathname.replace(/\/+$/, "") || "/";
-  if (staticPages[path]) return { type: "website", image: "/picture.jpg", ...staticPages[path] };
+  if (staticPages[path]) return { type: "website", image: "/covers/home.jpg", largeImage: true, ...staticPages[path] };
 
   const [, collection, slug, extra] = path.split("/");
   const item = extra === undefined ? findMeta(collection, slug) : undefined;
@@ -43,7 +43,8 @@ export function getPageMeta(pathname) {
   return {
     type: "article",
     title: `${item.title} | ${NAME}`,
-    description: item.description,
+    // Search results cut off at roughly 160 characters.
+    description: item.metaDescription ?? item.description,
     // Unsplash resizes on request: ask for the size link previews expect.
     image: item.image?.replace("w=800", "w=1200&h=630"),
     largeImage: true,
