@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { PROJECT_MAILTO } from "../site";
+import { Link } from "react-router-dom";
 
 function useReveal(delay = 0) {
   const ref = useRef(null);
@@ -124,12 +124,12 @@ export default function About() {
 
             {/* CTA buttons */}
             <div className="flex flex-wrap gap-3">
-              <a href={PROJECT_MAILTO} className="btn-white inline-flex items-center gap-2">
+              <Link to="/contact" className="btn-white inline-flex items-center gap-2">
                 Discuss your project
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
                 </svg>
-              </a>
+              </Link>
               <a href="#case-studies" className="btn-ghost inline-flex items-center gap-2">
                 View My Work
               </a>

@@ -18,7 +18,7 @@ function Navbar() {
     { href: "/#skills", label: "Skills" },
     { href: "/blogs", label: "Blog" },
     { href: "/#about", label: "About" },
-    { href: "/#contact", label: "Contact" },
+    { href: "/contact", label: "Contact" },
   ];
 
   return (

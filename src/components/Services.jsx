@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { PROJECT_MAILTO } from "../site";
 
 const services = [
   {
@@ -90,7 +89,7 @@ export default function Services() {
             </li>
           ))}
         </ol>
-        <a href={PROJECT_MAILTO} className="btn-white">Discuss your project</a>
+        <Link to="/contact" className="btn-white">Discuss your project</Link>
       </div>
     </section>
   );

@@ -3,7 +3,7 @@ import { findMeta } from "../content";
 import useContent from "../useContent";
 import { designSeries, formatDate, relatedPosts } from "../blogs";
 import { getSections, readingMinutes } from "../markdown";
-import { LINKEDIN, PERSON, PROJECT_MAILTO } from "../site";
+import { LINKEDIN, PERSON } from "../site";
 import ArticleBody from "./ArticleBody";
 import NotFound from "./NotFound";
 
@@ -34,7 +34,7 @@ function ArticleFooter({ post }) {
           working on.
         </p>
         <div className="flex flex-wrap gap-3">
-          <a href={PROJECT_MAILTO} className="btn-white">Discuss your project</a>
+          <Link to="/contact" className="btn-white">Discuss your project</Link>
           {caseStudy && (
             <Link to={`/case-studies/${caseStudy.slug}`} className="btn-ghost">See a related case study</Link>
           )}

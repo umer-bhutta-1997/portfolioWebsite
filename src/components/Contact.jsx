@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { PROJECT_MAILTO } from "../site";
+import { Link } from "react-router-dom";
 
 function useReveal() {
   const ref = useRef(null);
@@ -40,7 +40,10 @@ export default function Contact() {
           <p className="mt-6 mb-6 text-gray-300 text-base max-w-xl leading-relaxed">
             Tell me what problem you want to solve, what data or tools you have today, and when you need it.
           </p>
-          <a href={PROJECT_MAILTO} className="btn-white">Discuss your project</a>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/contact" className="btn-white">Discuss your project</Link>
+            <Link to="/contact#call" className="btn-ghost">Book a call</Link>
+          </div>
         </div>
 
         {/* Contact columns */}

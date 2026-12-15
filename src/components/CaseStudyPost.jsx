@@ -4,7 +4,6 @@ import useContent from "../useContent";
 import { blogs } from "../blogs";
 import { charts } from "../caseStudies";
 import BarChart from "./BarChart";
-import { PROJECT_MAILTO } from "../site";
 import ArticleBody from "./ArticleBody";
 import NotFound from "./NotFound";
 
@@ -155,8 +154,8 @@ export default function CaseStudyPost() {
             Interested in building something similar?
           </p>
           <div className="flex flex-wrap gap-3">
-            <a
-              href={PROJECT_MAILTO}
+            <Link
+              to="/contact"
               className="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg transition-all duration-200"
               style={{ background: "#ffffff", color: "#000000" }}
               onMouseEnter={(e) => (e.currentTarget.style.background = "#e5e7eb")}
@@ -166,7 +165,7 @@ export default function CaseStudyPost() {
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
               </svg>
-            </a>
+            </Link>
             <Link
               to="/case-studies"
               className="inline-flex items-center gap-2 text-sm mt-0 transition-colors duration-200"

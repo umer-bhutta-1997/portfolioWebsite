@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import NeuralNetworkBackground from "./NeuralNetworkBackground";
-import { PROJECT_MAILTO } from "../site";
 
 // Full years since the first role, August 2022.
 function yearsOfExperience() {
@@ -68,7 +67,7 @@ export default function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={PROJECT_MAILTO} className="btn-white">Discuss your project</a>
+            <Link to="/contact" className="btn-white">Discuss your project</Link>
             <Link to="/case-studies" className="btn-ghost">See case studies</Link>
           </div>
         </div>

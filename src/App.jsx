@@ -4,6 +4,7 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import LatestPosts from "./components/LatestPosts";
 import Contact from "./components/Contact";
+import ContactPage from "./components/ContactPage";
 import Footer from "./components/Footer";
 import Experience from "./components/Experience";
 import Services from "./components/Services";
@@ -46,6 +47,7 @@ function App() {
         <Route path="/blogs/:slug" element={<BlogPost />} />
         <Route path="/case-studies" element={<CaseStudyList />} />
         <Route path="/case-studies/:slug" element={<CaseStudyPost />} />
+        <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />

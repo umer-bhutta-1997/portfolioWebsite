@@ -20,6 +20,11 @@ const staticPages = {
     description:
       "Case studies and projects on enterprise RAG, AI agents, document OCR, LLM evaluation, fine-tuning and running models locally.",
   },
+  "/contact": {
+    title: `Discuss an AI Project or Book a Call | ${NAME}`,
+    description:
+      "Tell Umer Bhutta about your AI project or ask for a 30-minute call. AI agents, RAG, document automation, model training and evaluation.",
+  },
   "/projects/autocoder": {
     title: `Autocoder | ${NAME}`,
     description: "Autocoder, an AI project by Muhammad Umer Bhutta.",
