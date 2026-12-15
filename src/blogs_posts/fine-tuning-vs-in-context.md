@@ -1,5 +1,5 @@
 # Fine-Tuning vs. In-Context Learning: Customizing LLMs for Your Workflow
-![Fine Tune VS In-Context learning](/fine-tuning-vs-in-context.png)
+![Fine Tune VS In-Context learning](/fine-tuning-vs-in-context.jpg)
 ## Introduction
 
 Imagine you're building an AI assistant for doctors to use in patient care. You have a powerful large language model (LLM) at your disposal, but you need it to speak the language of medicine and follow clinical guidelines with precision. How do you **customize** this LLM for your specific workflow? Two broad strategies emerge: you can **fine-tune** the model’s internal parameters on medical data, or you can design clever **prompts** (in-context learning) to coax the right behavior without changing the model at all. There’s also a middle ground: **parameter-efficient tuning** methods like LoRA, which let you fine-tune a model cheaply by adjusting only small additional weights.

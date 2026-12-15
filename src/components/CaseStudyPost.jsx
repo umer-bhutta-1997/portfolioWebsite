@@ -1,12 +1,11 @@
-import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import "highlight.js/styles/github-dark.css";
-import caseStudies from "../case_studies/case_studies.json";
-
-const caseStudyFiles = import.meta.glob("/src/case_studies/*.md", { query: "?raw", import: "default" });
+import { findMeta } from "../content";
+import useContent from "../useContent";
+import NotFound from "./NotFound";
 
 const sectorColors = {
   "Commerce": "#fb923c",
@@ -25,27 +24,11 @@ function getSectorColor(sector) {
 
 export default function CaseStudyPost() {
   const { slug } = useParams();
-  const [content, setContent] = useState("");
-  const [loading, setLoading] = useState(true);
-
-  const meta = caseStudies.find((c) => c.slug === slug);
+  const meta = findMeta("case-studies", slug);
+  const { content, loading } = useContent("case-studies", slug, Boolean(meta));
   const accentColor = meta ? getSectorColor(meta.sector) : "#6b7280";
 
-  useEffect(() => {
-    setLoading(true);
-    const entry = Object.entries(caseStudyFiles).find(([path]) =>
-      path.endsWith(`/${slug}.md`)
-    );
-    if (entry) {
-      const [, resolver] = entry;
-      resolver()
-        .then((text) => { setContent(text); setLoading(false); })
-        .catch(() => { setContent("# Error\nUnable to load this case study."); setLoading(false); });
-    } else {
-      setContent("# 404\nCase study not found.");
-      setLoading(false);
-    }
-  }, [slug]);
+  if (!meta) return <NotFound />;
 
   return (
     <div style={{ background: "#080808", minHeight: "100vh" }}>

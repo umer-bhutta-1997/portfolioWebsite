@@ -186,7 +186,7 @@ export default function About() {
             <div className="card-dark p-1" style={{ borderRadius: 18 }}>
               <div className="relative overflow-hidden" style={{ borderRadius: 14, height: 360 }}>
                 <img
-                  src="picture.jpg"
+                  src="/picture.jpg"
                   alt="Muhammad Umer Bhutta"
                   className="w-full h-full object-cover object-top"
                   style={{ filter: "grayscale(15%)" }}
@@ -283,7 +283,7 @@ export default function About() {
                   <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
                 </svg>
               </a>
-              <a href="#work" className="btn-ghost inline-flex items-center gap-2">
+              <a href="#projects" className="btn-ghost inline-flex items-center gap-2">
                 View My Work
               </a>
             </div>

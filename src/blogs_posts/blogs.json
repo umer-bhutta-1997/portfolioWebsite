@@ -5,7 +5,7 @@
       "description": "Learn how to build a powerful Retrieval-Augmented Generation (RAG) chatbot from scratch with our step-by-step guide, using Python, FAISS, and the OpenAI API.",
       "author": "Muhammad Umer Bhutta",
       "date": "2025-05-07",
-      "image": "/blog_image_1.png"
+      "image": "/blog_image_1.jpg"
     },
     {
       "title": "Prompt Engineering 101: Best Practices for Crafting Effective Queries",
@@ -13,7 +13,7 @@
       "description": "Master prompt engineering for GPT-4, LLaMA 3, and Gemma with practical techniques—from zero-shot and few-shot to chain-of-thought and role-based prompting—illustrated with examples and visual guides.",
       "author": "Muhammad Umer Bhutta",
       "date": "2025-05-07",
-      "image": "/prompt-engineering-101.png"
+      "image": "/prompt-engineering-101.jpg"
     },
     {
       "title": "Fine-Tuning vs. In-Context Learning: Customizing LLMs for Your Workflow",
@@ -21,7 +21,7 @@
       "description": "Compare approaches for tailoring models to your domain—including full fine-tuning, parameter-efficient tuning (LoRA), and prompt-based methods—with real healthcare use cases and practical trade-offs.",
       "author": "Muhammad Umer Bhutta",
       "date": "2025-05-07",
-      "image": "/fine-tuning-vs-in-context.png"
+      "image": "/fine-tuning-vs-in-context.jpg"
     },
     {
       "title": "Introduction to LangChain: Building Blocks for LLM Applications",
@@ -29,7 +29,7 @@
       "description": "Learn LangChain's essential building blocks like chains, prompt templates, and memory, and build a conversational RAG system using Python, Hugging Face, and open-source LLMs like Llama 3.",
       "author": "Muhammad Umer Bhutta",
       "date": "2025-05-24",
-      "image": "/langchain-intro.png"
+      "image": "/langchain-intro.jpg"
     },
     {
       "title": "LangGraph 101: Building Stateful AI Workflows in Python",
@@ -37,7 +37,7 @@
       "description": "A beginner-friendly guide to LangGraph, covering Python building blocks, core concepts like state, nodes, edges, conditional logic, tools, and messages for building stateful AI agent workflows on top of LangChain.",
       "author": "Muhammad Umer Bhutta",
       "date": "2025-06-11",
-      "image": "/langgraph-101.png"
+      "image": "/langgraph-101.jpg"
     },
     {
       "title": "GPT-5.4: Inside OpenAI's Most Powerful Unified AI Model",

@@ -1,40 +1,23 @@
-import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import "highlight.js/styles/github-dark.css";
-import blogs from "../blogs_posts/blogs.json";
-
-const blogFiles = import.meta.glob("/src/blogs_posts/*.md", { query: "?raw", import: "default" });
+import { findMeta } from "../content";
+import useContent from "../useContent";
+import NotFound from "./NotFound";
 
 export default function BlogPost() {
   const { slug } = useParams();
-  const [content, setContent] = useState("");
-  const [loading, setLoading] = useState(true);
+  const meta = findMeta("blogs", slug);
+  const { content, loading } = useContent("blogs", slug, Boolean(meta));
 
-  const meta = blogs.find((b) => b.slug === slug);
-
-  useEffect(() => {
-    setLoading(true);
-    const entry = Object.entries(blogFiles).find(([path]) =>
-      path.endsWith(`/${slug}.md`)
-    );
-    if (entry) {
-      const [, resolver] = entry;
-      resolver()
-        .then((text) => { setContent(text); setLoading(false); })
-        .catch(() => { setContent("# Error\nUnable to load this post."); setLoading(false); });
-    } else {
-      setContent("# 404\nBlog post not found.");
-      setLoading(false);
-    }
-  }, [slug]);
+  if (!meta) return <NotFound />;
 
   const formatDate = (dateStr) => {
     try {
       return new Date(dateStr).toLocaleDateString("en-US", {
-        year: "numeric", month: "long", day: "numeric",
+        year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
       });
     } catch { return dateStr; }
   };

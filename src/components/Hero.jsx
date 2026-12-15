@@ -41,25 +41,19 @@ function useTypingEffect(words, typingSpeed = 90, pauseMs = 1800, deleteSpeed = 
   return display;
 }
 
+// Full years since the first role, August 2022.
+function yearsOfExperience() {
+  const now = new Date();
+  const months = (now.getFullYear() - 2022) * 12 + (now.getMonth() - 7);
+  return Math.floor(months / 12);
+}
+
 export default function Hero() {
   const [projects, setProjects] = useState("20");
-  const [experience, setExperience] = useState(0);
+  const [experience] = useState(yearsOfExperience);
   const role = useTypingEffect(ROLES);
 
   useEffect(() => {
-    const experiences = [
-      { start: "August 2021", end: "Present" },
-      { start: "March 2024", end: "Present" },
-      { start: "October 2024", end: "January 2025" },
-    ];
-    const now = new Date();
-    // Earliest start
-    const earliest = new Date("August 2021");
-    const diffMonths =
-      (now.getFullYear() - earliest.getFullYear()) * 12 +
-      (now.getMonth() - earliest.getMonth());
-    setExperience(Math.floor(diffMonths / 12));
-
     fetch("https://api.github.com/users/umer-bhutta-1997/repos")
       .then((r) => r.json())
       .then((data) => {

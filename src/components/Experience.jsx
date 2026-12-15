@@ -48,7 +48,7 @@ const experiences = [
   {
     title: "ML Engineer",
     company: "DiveDeepAI",
-    period: "Aug 2021 — Feb 2024",
+    period: "Aug 2022 — Feb 2024",
     type: "Full-Time",
     current: false,
     responsibilities: [

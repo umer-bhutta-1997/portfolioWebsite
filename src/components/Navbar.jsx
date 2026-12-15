@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 
 function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -11,13 +12,12 @@ function Navbar() {
   }, []);
 
   const navLinks = [
-    { href: "#about", label: "About" },
-    { href: "#projects", label: "Work" },
-    { href: "#skills", label: "Stack" },
-    { href: "#experience", label: "Experience" },
-    { href: "#services", label: "Services" },
-    { href: "#contact", label: "Contact" },
-    { href: "#architectures", label: "Architectures" },
+    { href: "/#about", label: "About" },
+    { href: "/#projects", label: "Work" },
+    { href: "/#skills", label: "Stack" },
+    { href: "/#experience", label: "Experience" },
+    { href: "/#services", label: "Services" },
+    { href: "/#contact", label: "Contact" },
     { href: "/blogs", label: "Blogs" },
     { href: "/case-studies", label: "Case Studies" },
   ];
@@ -38,7 +38,7 @@ function Navbar() {
     >
       <div className="max-w-6xl mx-auto px-5 py-4 flex justify-between items-center">
         {/* Logo */}
-        <a href="/" className="flex items-center gap-3 group">
+        <Link to="/" className="flex items-center gap-3 group">
           <div
             className="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-black text-black transition-all duration-200 group-hover:scale-105"
             style={{ background: "#ffffff" }}
@@ -48,18 +48,18 @@ function Navbar() {
           <span className="text-white font-bold text-base tracking-tight hidden sm:block">
             Umer Bhutta
           </span>
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
-              href={link.href}
+              to={link.href}
               className="px-3 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all duration-200"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -103,14 +103,14 @@ function Navbar() {
         >
           <nav className="max-w-6xl mx-auto px-5 py-4 flex flex-col gap-1">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
-                href={link.href}
+                to={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="px-3 py-3 text-sm text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-all"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
             <a
               href="/UmerBhutta_AL_NLP_resume.pdf"

@@ -372,7 +372,7 @@ export default function BlogList() {
   const formatDate = (dateStr) => {
     try {
       return new Date(dateStr).toLocaleDateString("en-US", {
-        year: "numeric", month: "short", day: "numeric",
+        year: "numeric", month: "short", day: "numeric", timeZone: "UTC",
       });
     } catch { return dateStr; }
   };
@@ -455,6 +455,7 @@ export default function BlogList() {
                     <img
                       src={image}
                       alt={title}
+                      loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       style={{ filter: "grayscale(15%)" }}
                     />
