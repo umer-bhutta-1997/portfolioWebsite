@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 const skills = [
   {
     title: "Evaluation",
-    text: "Test sets, model judges and code checks that show whether a change helped.",
+    text: "Test sets, model judges and guardrails that show whether an answer can be trusted.",
     tools: "LLM-as-judge, RAGAS, regression tests, tracing, human review",
     proof: { label: "Agent evaluation platform", slug: "ai-agent-evaluation-observability-platform" },
   },
@@ -16,7 +16,7 @@ const skills = [
   {
     title: "Agent harnesses",
     text: "The code around the model: tools, limits, handoffs, review loops and recovery.",
-    tools: "LangGraph, Claude Agent SDK, tool calling, MCP, guardrails",
+    tools: "LangGraph, CrewAI, Claude Agent SDK, tool calling, MCP",
     proof: { label: "Multi-agent harness lab", slug: "multi-agent-harness-lab" },
   },
   {
@@ -33,14 +33,14 @@ const skills = [
   },
   {
     title: "Documents and vision",
-    text: "Turning scans and screens into data that software can use.",
+    text: "Turning scans and screens into data, in English, Urdu and Arabic.",
     tools: "PaddleOCR, OpenCV, vision models, Playwright, RPA",
     proof: { label: "Document intelligence pipeline", slug: "document-intelligence-ocr-pipeline" },
   },
 ];
 
 const alsoUsed =
-  "Python, FastAPI, LangChain, OpenAI API, Claude API, Gemini, Docker, Kubernetes, PostgreSQL, Redis, Prometheus, AWS, GCP";
+  "Python, FastAPI, Flask, Django, LangChain, n8n, OpenAI API, Claude API, Gemini, scikit-learn, spaCy, pandas, Docker, Kubernetes, Linux, PostgreSQL, MySQL, Redis, Prometheus, AWS, GCP";
 
 export default function Skills() {
   return (

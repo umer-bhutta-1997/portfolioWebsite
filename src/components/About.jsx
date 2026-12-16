@@ -70,7 +70,7 @@ export default function About() {
                 />
                 <div className="absolute bottom-5 left-5 right-5">
                   <p className="text-white font-bold text-lg leading-tight">Muhammad Umer Bhutta</p>
-                  <p className="text-gray-400 text-sm mt-0.5">AI Engineer · Islamabad, Pakistan</p>
+                  <p className="text-gray-400 text-sm mt-0.5">Lead AI Engineer · Islamabad, Pakistan</p>
                   <div className="flex items-center gap-2 mt-3">
                     <span className="status-dot green" />
                     <span className="text-xs text-gray-400">Available for AI projects</span>
@@ -104,8 +104,8 @@ export default function About() {
               </p>
               <p className="mb-3">
                 I&apos;ve delivered more than 50 AI systems and automations, from document processing and
-                knowledge search to agents that work inside real business software. My day job is AI
-                engineering at Autosphere.ai.
+                knowledge search to agents that work inside real business software. I lead AI and automation
+                at Autosphere.ai, including AI systems for the Pakistan Digital Authority.
               </p>
               <p>
                 On my own time I train models for Kaggle, test open models on a laptop GPU, and build tools

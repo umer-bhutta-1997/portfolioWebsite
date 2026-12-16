@@ -64,7 +64,7 @@ function Navbar() {
 
         {/* Resume CTA */}
         <a
-          href="/UmerBhutta_AL_NLP_resume.pdf"
+          href="/Umer-Bhutta-AI-Engineer-Resume.pdf"
           download="Muhammad-Umer-Bhutta-Resume.pdf"
           className="hidden lg:flex items-center gap-2 btn-ghost text-sm py-2 px-4"
         >
@@ -113,7 +113,7 @@ function Navbar() {
               </Link>
             ))}
             <a
-              href="/UmerBhutta_AL_NLP_resume.pdf"
+              href="/Umer-Bhutta-AI-Engineer-Resume.pdf"
               download="Muhammad-Umer-Bhutta-Resume.pdf"
               className="mt-2 px-3 py-3 text-sm text-white border border-white/20 rounded-lg text-center hover:bg-white/5 transition-all"
             >

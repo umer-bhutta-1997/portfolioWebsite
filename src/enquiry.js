@@ -4,9 +4,11 @@ export const HELP_TYPES = [
   "AI agents",
   "Search over documents (RAG)",
   "Document automation",
+  "Chatbot or assistant",
   "Model training",
   "Evaluation and testing",
   "Local or private models",
+  "Architecture or team advice",
   "Not sure yet",
 ];
 

@@ -10,16 +10,16 @@ const person = {
   alternateName: "Umer Bhutta",
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/picture.jpg`,
-  jobTitle: "AI Engineer",
+  jobTitle: "Lead AI Engineer",
   address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
   sameAs: [LINKEDIN, GITHUB],
   alumniOf: [
-    { "@type": "CollegeOrUniversity", name: "FAST National University of Computer and Emerging Sciences" },
     { "@type": "CollegeOrUniversity", name: "National University of Sciences and Technology" },
   ],
   knowsAbout: [
     "Retrieval-augmented generation", "AI agents", "AI system design", "Document AI", "Large language models",
     "LLM evaluation", "Fine-tuning", "Agent harnesses", "Local LLM deployment",
+    "Urdu and Arabic OCR", "Government AI systems", "Workflow automation",
   ],
 };
 
