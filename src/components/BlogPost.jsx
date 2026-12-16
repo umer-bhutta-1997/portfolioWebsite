@@ -1,153 +1,132 @@
-import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import rehypeHighlight from "rehype-highlight";
-import "highlight.js/styles/github-dark.css";
-import blogs from "../blogs_posts/blogs.json";
+import { findMeta } from "../content";
+import useContent from "../useContent";
+import { designSeries, formatDate, relatedPosts } from "../blogs";
+import { getSections, readingMinutes } from "../markdown";
+import { LINKEDIN, PERSON } from "../site";
+import ArticleBody from "./ArticleBody";
+import NotFound from "./NotFound";
 
-const blogFiles = import.meta.glob("/src/blogs_posts/*.md", { query: "?raw", import: "default" });
+function Contents({ sections }) {
+  if (sections.length < 3) return null;
+  return (
+    <details className="card-dark p-5 mb-10">
+      <summary className="cursor-pointer text-sm font-semibold text-white">In this article</summary>
+      <ul className="mt-4 flex flex-col gap-2">
+        {sections.map(({ id, text }) => (
+          <li key={id}>
+            <a href={`#${id}`} className="text-sm text-gray-400 hover:text-white transition-colors">{text}</a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+function ArticleFooter({ post }) {
+  const caseStudy = post.caseStudy && findMeta("case-studies", post.caseStudy);
+  return (
+    <div className="mt-16 flex flex-col gap-10">
+      <div className="card-dark p-6 sm:p-8">
+        <h2 className="text-white font-bold text-xl mb-2">Building something like this?</h2>
+        <p className="text-gray-400 text-sm leading-relaxed mb-5">
+          I help teams design and ship RAG systems, AI agents and document automation. Tell me what you are
+          working on.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Link to="/contact" className="btn-white">Discuss your project</Link>
+          {caseStudy && (
+            <Link to={`/case-studies/${caseStudy.slug}`} className="btn-ghost">See a related case study</Link>
+          )}
+        </div>
+      </div>
+
+      <div className="flex items-center gap-4">
+        <img src="/picture.jpg" alt={PERSON} width="56" height="56" loading="lazy" className="w-14 h-14 rounded-full object-cover" />
+        <p className="text-sm text-gray-400 leading-relaxed">
+          <Link to="/#about" className="text-white font-semibold hover:underline">{PERSON}</Link> is an AI engineer
+          in Islamabad with a Master&apos;s in Artificial Intelligence.{" "}
+          <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="text-gray-300 underline underline-offset-2 hover:text-white">
+            Connect on LinkedIn
+          </a>
+        </p>
+      </div>
+
+      <nav aria-label="Related articles">
+        <h2 className="text-white font-bold text-xl mb-4">Keep reading</h2>
+        <div className="flex flex-col gap-3">
+          {relatedPosts(post).map((other) => (
+            <Link key={other.slug} to={`/blogs/${other.slug}`} className="card-dark p-5 block">
+              <span className="block text-white font-semibold text-sm">{other.title}</span>
+              <span className="block text-gray-400 text-sm mt-1 line-clamp-2">{other.description}</span>
+            </Link>
+          ))}
+        </div>
+        <Link to="/blogs" className="inline-block text-sm text-gray-400 hover:text-white mt-6 transition-colors">
+          ← All articles
+        </Link>
+      </nav>
+    </div>
+  );
+}
 
 export default function BlogPost() {
   const { slug } = useParams();
-  const [content, setContent] = useState("");
-  const [loading, setLoading] = useState(true);
+  const post = findMeta("blogs", slug);
+  const { content, loading } = useContent("blogs", slug, Boolean(post));
 
-  const meta = blogs.find((b) => b.slug === slug);
-
-  useEffect(() => {
-    setLoading(true);
-    const entry = Object.entries(blogFiles).find(([path]) =>
-      path.endsWith(`/${slug}.md`)
-    );
-    if (entry) {
-      const [, resolver] = entry;
-      resolver()
-        .then((text) => { setContent(text); setLoading(false); })
-        .catch(() => { setContent("# Error\nUnable to load this post."); setLoading(false); });
-    } else {
-      setContent("# 404\nBlog post not found.");
-      setLoading(false);
-    }
-  }, [slug]);
-
-  const formatDate = (dateStr) => {
-    try {
-      return new Date(dateStr).toLocaleDateString("en-US", {
-        year: "numeric", month: "long", day: "numeric",
-      });
-    } catch { return dateStr; }
-  };
+  if (!post) return <NotFound />;
 
   return (
     <div style={{ background: "#080808", minHeight: "100vh" }}>
       <div className="max-w-3xl mx-auto px-5 py-16">
-
-        {/* Back */}
-        <Link
-          to="/blogs"
-          className="inline-flex items-center gap-2 text-sm mb-12 transition-colors duration-200"
-          style={{ color: "#6b7280" }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
-          onMouseLeave={(e) => (e.currentTarget.style.color = "#6b7280")}
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
-          </svg>
-          All articles
+        <Link to="/blogs" className="inline-block text-sm text-gray-400 hover:text-white mb-12 transition-colors">
+          ← All articles
         </Link>
 
-        {/* Meta header */}
-        {meta && (
-          <div className="mb-10">
-            <p className="text-xs font-semibold tracking-widest uppercase mb-4" style={{ color: "#6b7280" }}>
-              Writing
-            </p>
-            <h1
-              className="font-black text-white leading-tight mb-5"
-              style={{ fontSize: "clamp(1.8rem, 5vw, 3rem)", letterSpacing: "-0.025em" }}
-            >
-              {meta.title}
-            </h1>
-            <div className="flex flex-wrap items-center gap-4 mb-6">
-              <span className="text-sm font-mono" style={{ color: "#6b7280" }}>
-                {formatDate(meta.date)}
-              </span>
-              <span style={{ color: "#374151" }}>·</span>
-              <span className="text-sm" style={{ color: "#6b7280" }}>{meta.author}</span>
-            </div>
-
-            {/* Hero image */}
-            {meta.image && (
-              <div className="overflow-hidden rounded-2xl mb-10" style={{ maxHeight: 360 }}>
-                <img
-                  src={meta.image}
-                  alt={meta.title}
-                  className="w-full h-full object-cover"
-                  style={{ filter: "grayscale(10%)" }}
-                />
-              </div>
-            )}
-
-            {/* Divider */}
-            <div className="divider" />
-          </div>
-        )}
-
-        {/* Article body */}
-        {loading ? (
-          <div className="py-20 text-center">
-            <div
-              className="inline-block w-6 h-6 rounded-full border-2 animate-spin"
-              style={{ borderColor: "#333", borderTopColor: "#fff" }}
+        <header className="mb-10">
+          <p className="text-xs font-semibold tracking-widest uppercase mb-4 text-gray-400">
+            {post.topic}
+            {post.seriesPart && ` · Part ${post.seriesPart} of ${designSeries.length}`}
+          </p>
+          <h1
+            className="font-black text-white leading-tight mb-5"
+            style={{ fontSize: "clamp(1.8rem, 5vw, 3rem)", letterSpacing: "-0.025em" }}
+          >
+            {post.title}
+          </h1>
+          <p className="text-sm text-gray-400 mb-8">
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            {" · "}
+            {post.author}
+            {content && ` · ${readingMinutes(content)} min read`}
+          </p>
+          {post.image && (
+            <img
+              src={post.image}
+              alt=""
+              className="w-full rounded-2xl object-cover"
+              style={{ maxHeight: 360 }}
             />
-          </div>
-        ) : (
-          <article
-            className="prose prose-invert max-w-none"
-            style={{
-              "--tw-prose-body": "#a1a1aa",
-              "--tw-prose-headings": "#ffffff",
-              "--tw-prose-lead": "#a1a1aa",
-              "--tw-prose-links": "#ffffff",
-              "--tw-prose-bold": "#ffffff",
-              "--tw-prose-counters": "#6b7280",
-              "--tw-prose-bullets": "#4b5563",
-              "--tw-prose-hr": "rgba(255,255,255,0.08)",
-              "--tw-prose-quotes": "#a1a1aa",
-              "--tw-prose-quote-borders": "rgba(255,255,255,0.15)",
-              "--tw-prose-captions": "#6b7280",
-              "--tw-prose-code": "#e2e8f0",
-              "--tw-prose-pre-code": "#e2e8f0",
-              "--tw-prose-pre-bg": "#111111",
-              "--tw-prose-th-borders": "rgba(255,255,255,0.1)",
-              "--tw-prose-td-borders": "rgba(255,255,255,0.06)",
-            }}
-          >
-            <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
-              rehypePlugins={[rehypeHighlight]}
-            >
-              {content}
-            </ReactMarkdown>
-          </article>
+          )}
+        </header>
+
+        {post.topic === "AI News" && (
+          <p className="text-sm text-gray-300 mb-10 px-4 py-3 rounded-xl" style={{ background: "rgba(251,146,60,0.08)", border: "1px solid rgba(251,146,60,0.25)" }}>
+            This article describes AI news as of {formatDate(post.date)}. Models, prices and rankings may have
+            changed since.
+          </p>
         )}
 
-        {/* Bottom nav */}
-        <div className="mt-16 pt-8 divider">
-          <Link
-            to="/blogs"
-            className="inline-flex items-center gap-2 text-sm mt-6 transition-colors duration-200"
-            style={{ color: "#6b7280" }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "#6b7280")}
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
-            </svg>
-            Back to all articles
-          </Link>
-        </div>
+        {loading ? (
+          <p className="py-20 text-center text-gray-400">Loading article…</p>
+        ) : (
+          <>
+            <Contents sections={getSections(content)} />
+            <ArticleBody content={content} />
+            <ArticleFooter post={post} />
+          </>
+        )}
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import caseStudies from "../case_studies/case_studies.json";
+import { productionWork, projects } from "../caseStudies";
 
 const sectorColors = {
   "Commerce": "#fb923c",
@@ -14,13 +14,13 @@ const sectorColors = {
 
 function getSectorColor(sector) {
   const key = Object.keys(sectorColors).find((k) => sector.includes(k));
-  return key ? sectorColors[key] : "#6b7280";
+  return key ? sectorColors[key] : "#9ca3af";
 }
 
 export default function CaseStudyList() {
   const [searchTerm, setSearchTerm] = useState("");
 
-  const sorted = [...caseStudies].reverse();
+  const sorted = [...productionWork, ...projects];
 
   const filtered = sorted.filter(({ title, description, sector }) => {
     const t = searchTerm.toLowerCase();
@@ -59,11 +59,11 @@ export default function CaseStudyList() {
             style={{ fontSize: "clamp(2.5rem, 7vw, 5.5rem)", letterSpacing: "-0.03em" }}
           >
             Production AI<br />
-            <span style={{ color: "#374151" }}>systems built.</span>
+            <span style={{ color: "#9ca3af" }}>systems built.</span>
           </h1>
           <p style={{ color: "#6b7280" }} className="text-base max-w-xl leading-relaxed">
             Industry-ready documentation of AI systems shipped across enterprise, government,
-            automation, and commerce — with architecture, challenges, and outcomes.
+            automation and commerce, followed by my own projects in model training, evaluation and local AI.
           </p>
         </div>
 
@@ -97,7 +97,7 @@ export default function CaseStudyList() {
         {/* Grid of case study cards */}
         {filtered.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {filtered.map(({ title, slug, description, sector, stack, image }) => {
+            {filtered.map(({ title, slug, description, sector, stack, image, kind }) => {
               const accentColor = getSectorColor(sector);
               return (
                 <Link
@@ -135,7 +135,7 @@ export default function CaseStudyList() {
                         border: `1px solid ${accentColor}30`,
                       }}
                     >
-                      {sector}
+                      {sector}{kind === "project" && " · Personal project"}
                     </span>
 
                     {/* Title */}
@@ -173,7 +173,7 @@ export default function CaseStudyList() {
                       className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold transition-all duration-200 group-hover:text-white"
                       style={{ color: "#4b5563" }}
                     >
-                      Read case study
+                      {kind === "project" ? "Read about the project" : "Read case study"}
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
                         className="transition-transform duration-200 group-hover:translate-x-1">
                         <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
@@ -187,13 +187,13 @@ export default function CaseStudyList() {
         ) : (
           <div className="py-20 text-center">
             <p className="text-sm" style={{ color: "#6b7280" }}>
-              No case studies found for &ldquo;{searchTerm}&rdquo;
+              Nothing found for &ldquo;{searchTerm}&rdquo;
             </p>
           </div>
         )}
 
-        <p className="text-xs mt-8" style={{ color: "#374151" }}>
-          {filtered.length} case {filtered.length !== 1 ? "studies" : "study"}
+        <p className="text-xs mt-8" style={{ color: "#9ca3af" }}>
+          {filtered.length} {filtered.length !== 1 ? "results" : "result"}
           {searchTerm && ` matching "${searchTerm}"`}
         </p>
 

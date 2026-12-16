@@ -1,74 +1,241 @@
 [
   {
+    "title": "Choosing a Local LLM for a 6 GB GPU: Five Models Tested",
+    "slug": "local-llm-benchmark-story-factory",
+    "description": "I benchmarked five open models on a 6 GB laptop GPU, then built a fully local pipeline that writes, illustrates and narrates short videos.",
+    "summary": "A pipeline that writes, illustrates and narrates short videos on one laptop. I tested five open models on its real tasks before choosing.",
+    "metaDescription": "Five local LLMs tested on a 6 GB laptop GPU: speed, memory and output quality for Gemma 4, Qwen 3.5 and gpt-oss, and which one I chose.",
+    "sector": "Local model infrastructure",
+    "stack": [
+      "Ollama",
+      "Quantization",
+      "ComfyUI",
+      "FastAPI",
+      "Pydantic"
+    ],
+    "date": "2026-11-10",
+    "articles": [
+      "how-to-design-an-ai-system",
+      "ai-system-architecture-basics"
+    ],
+    "kind": "project",
+    "image": "/covers/local-llm-benchmark-story-factory.jpg"
+  },
+  {
+    "title": "Fine-Tuning an LLM to Detect Which AI Wrote a Text",
+    "slug": "kaggle-name-that-llm-fine-tuning",
+    "description": "Training Qwen3 models for a Kaggle competition with 18 possible authors: what raised the score from 0.417 to 0.613, what didn't, and what it taught me about evaluation.",
+    "summary": "A Kaggle competition: name which of 18 models wrote a passage. Better training data moved the score far more than longer training.",
+    "metaDescription": "How I fine-tuned Qwen3 with LoRA for Kaggle's Name That LLM: what raised the score from 0.417 to 0.613, what failed, and lessons on evaluation.",
+    "sector": "Model training",
+    "stack": [
+      "PyTorch",
+      "LoRA",
+      "Qwen3",
+      "4-bit training",
+      "Multi-GPU"
+    ],
+    "date": "2026-12-04",
+    "articles": [
+      "fine-tuning-2026-qlora-unsloth",
+      "fine-tuning-vs-in-context"
+    ],
+    "kind": "project",
+    "image": "/covers/kaggle-name-that-llm-fine-tuning.jpg"
+  },
+  {
+    "title": "DbugAI: Evaluation and Monitoring for AI Agents",
+    "slug": "ai-agent-evaluation-observability-platform",
+    "description": "A self-hosted platform that records what an AI agent did, scores the result, and turns failures into test cases.",
+    "summary": "A self-hosted platform that records what an agent did, scores the result and turns failures into test cases.",
+    "metaDescription": "How I built a self-hosted platform to trace, score and test AI agents, with LLM-as-judge checks, code checks, datasets and human review.",
+    "sector": "Evaluation",
+    "stack": [
+      "FastAPI",
+      "LLM-as-judge",
+      "React",
+      "WebSockets",
+      "Python SDK"
+    ],
+    "date": "2026-05-05",
+    "figures": [
+      {
+        "value": "10",
+        "label": "built-in checks"
+      },
+      {
+        "value": "53/53",
+        "label": "end-to-end tests passing"
+      },
+      {
+        "value": "2",
+        "label": "bugs those tests caught"
+      }
+    ],
+    "articles": [
+      "llm-system-evaluation-production"
+    ],
+    "kind": "project",
+    "image": "/covers/ai-agent-evaluation-observability-platform.jpg"
+  },
+  {
+    "title": "Multi-Agent Harness Lab: Five Agent Designs, No Framework",
+    "slug": "multi-agent-harness-lab",
+    "description": "An agent harness written from scratch, running five multi-agent designs: review loops, debate, assembly line, parallel research, and split and merge.",
+    "summary": "An agent harness written from scratch, with five multi-agent designs to compare. The code is public on GitHub.",
+    "metaDescription": "An agent harness built from scratch without LangChain, with five multi-agent designs: review loops, debate, pipelines and parallel agents.",
+    "sector": "Agent harnesses",
+    "stack": [
+      "TypeScript",
+      "Next.js",
+      "OpenAI API",
+      "Streaming"
+    ],
+    "date": "2026-03-01",
+    "figures": [
+      {
+        "value": "5",
+        "label": "agent designs"
+      },
+      {
+        "value": "32",
+        "label": "agent roles in total"
+      },
+      {
+        "value": "0",
+        "label": "agent frameworks used"
+      }
+    ],
+    "articles": [
+      "ai-workflow-vs-ai-agent",
+      "langgraph-101-building-stateful-ai-workflows-in-python"
+    ],
+    "kind": "project",
+    "image": "/covers/multi-agent-harness-lab.jpg"
+  },
+  {
     "title": "Building an AI Sales Concierge for Luxury Watch Buying & Selling",
     "slug": "ai-sales-concierge-luxury-watches",
     "description": "Designed a domain-aware conversational AI concierge that helps buyers navigate luxury watch inventory and assists sellers in crafting stronger listings — combining retrieval, reasoning, and guided dialogue.",
     "sector": "Commerce / Luxury Retail",
-    "stack": ["LangGraph", "RAG", "Vector Search", "FastAPI"],
+    "stack": [
+      "LangGraph",
+      "RAG",
+      "Vector Search",
+      "FastAPI"
+    ],
     "date": "2025-11-01",
-    "image": "https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?auto=format&fit=crop&w=800&q=80"
+    "image": "https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?auto=format&fit=crop&w=800&q=80",
+    "metaDescription": "Case study: an AI sales concierge that helps buyers choose luxury watches and helps sellers write better listings, using retrieval and guided dialogue."
   },
   {
     "title": "Government Directive Intelligence & Policy Tracking System",
     "slug": "government-directive-intelligence-rag",
     "description": "Built an AI-powered intelligence platform enabling leadership teams to search, analyze, and synthesize progress across government directives, ministry responses, and initiative-level execution data using hybrid RAG.",
     "sector": "Government / Public Sector",
-    "stack": ["Elasticsearch", "Hybrid Search", "LLM Summarization", "FastAPI"],
+    "stack": [
+      "Elasticsearch",
+      "Hybrid Search",
+      "LLM Summarization",
+      "FastAPI"
+    ],
     "date": "2025-10-01",
-    "image": "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80"
+    "image": "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80",
+    "metaDescription": "Case study: a hybrid RAG system that lets leadership teams search, analyze and summarize progress across government directives."
   },
   {
     "title": "AI Agent for RPA Code Generation",
     "slug": "ai-agent-rpa-code-generation",
     "description": "Built an AI agent that translates natural language business requirements into production-ready RPA automation scripts — decomposing intent into SDK-aligned automation steps with validation and refinement.",
     "sector": "Enterprise Automation / Developer Tooling",
-    "stack": ["LLM Agents", "Code Generation", "Robot Framework", "Python"],
+    "stack": [
+      "LLM Agents",
+      "Code Generation",
+      "Robot Framework",
+      "Python"
+    ],
     "date": "2025-09-01",
-    "image": "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&w=800&q=80"
+    "image": "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&w=800&q=80",
+    "metaDescription": "Case study: an AI agent that turns plain-language business requirements into reviewable RPA automation scripts, with built-in validation."
   },
   {
     "title": "Enterprise RAG Platform for Knowledge Search & Support",
     "slug": "enterprise-rag-knowledge-search",
     "description": "Engineered end-to-end retrieval-augmented generation systems for enterprise knowledge retrieval — combining hybrid search, semantic chunking, and grounded LLM generation to deliver trustworthy AI-assisted answers.",
     "sector": "Enterprise / Knowledge Management",
-    "stack": ["RAG", "Qdrant", "Hybrid Search", "LangChain", "FastAPI"],
+    "stack": [
+      "RAG",
+      "Qdrant",
+      "Hybrid Search",
+      "LangChain",
+      "FastAPI"
+    ],
     "date": "2025-08-01",
-    "image": "https://images.unsplash.com/photo-1481026469463-66327c86e544?auto=format&fit=crop&w=800&q=80"
+    "image": "https://images.unsplash.com/photo-1481026469463-66327c86e544?auto=format&fit=crop&w=800&q=80",
+    "metaDescription": "Case study: an enterprise RAG platform with hybrid search, semantic chunking and grounded answers that cite their sources."
   },
   {
     "title": "Document Intelligence & OCR Pipeline for Complex Records",
     "slug": "document-intelligence-ocr-pipeline",
     "description": "Designed a layered document intelligence pipeline that extracts structured data from scanned, multilingual, and layout-heavy documents — moving beyond raw OCR into full document understanding and field extraction.",
     "sector": "Document Processing / Enterprise AI",
-    "stack": ["PaddleOCR", "GPT-4V", "Pytesseract", "FastAPI", "Python"],
+    "stack": [
+      "PaddleOCR",
+      "GPT-4V",
+      "Pytesseract",
+      "FastAPI",
+      "Python"
+    ],
     "date": "2025-07-01",
-    "image": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80"
+    "image": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80",
+    "metaDescription": "Case study: a document AI pipeline that extracts structured data from scanned, multilingual and layout-heavy documents."
   },
   {
     "title": "Vision-Based Desktop UI Automation System",
     "slug": "vision-based-desktop-automation",
     "description": "Developed a perception-driven desktop automation system that targets UI elements using visual understanding and OCR rather than selectors — enabling automation in environments where traditional RPA methods break down.",
     "sector": "Automation / Computer Vision",
-    "stack": ["OpenCV", "OCR", "Playwright", "GPT-4V", "Python"],
+    "stack": [
+      "OpenCV",
+      "OCR",
+      "Playwright",
+      "GPT-4V",
+      "Python"
+    ],
     "date": "2025-06-01",
-    "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80"
+    "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80",
+    "metaDescription": "Case study: desktop automation that finds buttons and fields by sight, using computer vision and OCR where traditional RPA breaks."
   },
   {
     "title": "LLM Infrastructure, Inference APIs & Evaluation Pipelines",
     "slug": "llm-infrastructure-inference-evaluation",
     "description": "Built the production infrastructure layer for multiple AI systems — covering model serving APIs, embedding services, containerized GPU deployments, and evaluation loops that move AI from prototype to production-ready.",
     "sector": "AI Infrastructure / MLOps",
-    "stack": ["vLLM", "FastAPI", "Docker", "Kubernetes", "Prometheus"],
+    "stack": [
+      "vLLM",
+      "FastAPI",
+      "Docker",
+      "Kubernetes",
+      "Prometheus"
+    ],
     "date": "2025-05-01",
-    "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80"
+    "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+    "metaDescription": "Case study: production LLM infrastructure with vLLM serving, embedding services, GPU deployments and automated evaluation."
   },
   {
     "title": "Multi-Agent AI Research & Applied Workflow Systems",
     "slug": "multi-agent-ai-workflow-systems",
     "description": "Designed and built multi-agent AI orchestration systems with specialized roles — planner, retriever, executor, critic — enabling structured reasoning, tool use, and iterative refinement for complex enterprise workflows.",
     "sector": "Applied AI Research / Agentic Systems",
-    "stack": ["LangGraph", "Claude SDK", "Multi-Agent", "Tool Calling", "RAG"],
+    "stack": [
+      "LangGraph",
+      "Claude SDK",
+      "Multi-Agent",
+      "Tool Calling",
+      "RAG"
+    ],
     "date": "2025-04-01",
-    "image": "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=800&q=80"
+    "image": "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=800&q=80",
+    "metaDescription": "Case study: multi-agent AI systems with planner, retriever, executor and critic roles for complex enterprise workflows."
   }
 ]

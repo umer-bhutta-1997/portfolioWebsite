@@ -1,12 +1,11 @@
-import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import rehypeHighlight from "rehype-highlight";
-import "highlight.js/styles/github-dark.css";
-import caseStudies from "../case_studies/case_studies.json";
-
-const caseStudyFiles = import.meta.glob("/src/case_studies/*.md", { query: "?raw", import: "default" });
+import { findMeta } from "../content";
+import useContent from "../useContent";
+import { blogs } from "../blogs";
+import { charts } from "../caseStudies";
+import BarChart from "./BarChart";
+import ArticleBody from "./ArticleBody";
+import NotFound from "./NotFound";
 
 const sectorColors = {
   "Commerce": "#fb923c",
@@ -20,32 +19,21 @@ const sectorColors = {
 
 function getSectorColor(sector) {
   const key = Object.keys(sectorColors).find((k) => sector.includes(k));
-  return key ? sectorColors[key] : "#6b7280";
+  return key ? sectorColors[key] : "#9ca3af";
 }
 
 export default function CaseStudyPost() {
   const { slug } = useParams();
-  const [content, setContent] = useState("");
-  const [loading, setLoading] = useState(true);
-
-  const meta = caseStudies.find((c) => c.slug === slug);
+  const meta = findMeta("case-studies", slug);
+  const { content, loading } = useContent("case-studies", slug, Boolean(meta));
   const accentColor = meta ? getSectorColor(meta.sector) : "#6b7280";
 
-  useEffect(() => {
-    setLoading(true);
-    const entry = Object.entries(caseStudyFiles).find(([path]) =>
-      path.endsWith(`/${slug}.md`)
-    );
-    if (entry) {
-      const [, resolver] = entry;
-      resolver()
-        .then((text) => { setContent(text); setLoading(false); })
-        .catch(() => { setContent("# Error\nUnable to load this case study."); setLoading(false); });
-    } else {
-      setContent("# 404\nCase study not found.");
-      setLoading(false);
-    }
-  }, [slug]);
+  if (!meta) return <NotFound />;
+
+  const articles = blogs
+    .filter((post) => (meta.articles ? meta.articles.includes(post.slug) : post.caseStudy === slug))
+    .slice(0, 3);
+  const chart = charts[slug];
 
   return (
     <div style={{ background: "#080808", minHeight: "100vh" }}>
@@ -70,7 +58,7 @@ export default function CaseStudyPost() {
           <div className="mb-10">
             <div className="flex items-center gap-3 mb-5">
               <p className="text-xs font-semibold tracking-widest uppercase" style={{ color: "#6b7280" }}>
-                Case Study
+                {meta.kind === "project" ? "Personal project" : "Case Study"}
               </p>
               <span
                 className="text-[10px] font-bold tracking-widest uppercase px-2 py-1 rounded"
@@ -112,8 +100,8 @@ export default function CaseStudyPost() {
               ))}
             </div>
 
-            {/* Hero image */}
-            {meta.image && (
+            {/* Project covers only repeat the title, so they are kept for cards and link previews. */}
+            {meta.image && meta.kind !== "project" && (
               <div className="overflow-hidden rounded-2xl mb-10" style={{ maxHeight: 360 }}>
                 <img
                   src={meta.image}
@@ -129,6 +117,12 @@ export default function CaseStudyPost() {
           </div>
         )}
 
+        {chart && (
+          <div className="card-dark p-6 mb-10">
+            <BarChart key={slug} {...chart} />
+          </div>
+        )}
+
         {/* Article body */}
         {loading ? (
           <div className="py-20 text-center">
@@ -138,34 +132,20 @@ export default function CaseStudyPost() {
             />
           </div>
         ) : (
-          <article
-            className="prose prose-invert max-w-none"
-            style={{
-              "--tw-prose-body": "#a1a1aa",
-              "--tw-prose-headings": "#ffffff",
-              "--tw-prose-lead": "#a1a1aa",
-              "--tw-prose-links": "#ffffff",
-              "--tw-prose-bold": "#ffffff",
-              "--tw-prose-counters": "#6b7280",
-              "--tw-prose-bullets": "#4b5563",
-              "--tw-prose-hr": "rgba(255,255,255,0.08)",
-              "--tw-prose-quotes": "#a1a1aa",
-              "--tw-prose-quote-borders": "rgba(255,255,255,0.15)",
-              "--tw-prose-captions": "#6b7280",
-              "--tw-prose-code": "#e2e8f0",
-              "--tw-prose-pre-code": "#e2e8f0",
-              "--tw-prose-pre-bg": "#111111",
-              "--tw-prose-th-borders": "rgba(255,255,255,0.1)",
-              "--tw-prose-td-borders": "rgba(255,255,255,0.06)",
-            }}
-          >
-            <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
-              rehypePlugins={[rehypeHighlight]}
-            >
-              {content}
-            </ReactMarkdown>
-          </article>
+          <ArticleBody content={content} />
+        )}
+
+        {articles.length > 0 && (
+          <nav aria-label="Related articles" className="mt-16">
+            <h2 className="text-white font-bold text-xl mb-4">Related articles</h2>
+            <div className="flex flex-col gap-3">
+              {articles.map((post) => (
+                <Link key={post.slug} to={`/blogs/${post.slug}`} className="card-dark p-5 block text-white font-semibold text-sm">
+                  {post.title}
+                </Link>
+              ))}
+            </div>
+          </nav>
         )}
 
         {/* Bottom nav */}
@@ -174,8 +154,8 @@ export default function CaseStudyPost() {
             Interested in building something similar?
           </p>
           <div className="flex flex-wrap gap-3">
-            <a
-              href="mailto:bhutta.umer65@gmail.com"
+            <Link
+              to="/contact"
               className="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg transition-all duration-200"
               style={{ background: "#ffffff", color: "#000000" }}
               onMouseEnter={(e) => (e.currentTarget.style.background = "#e5e7eb")}
@@ -185,7 +165,7 @@ export default function CaseStudyPost() {
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
               </svg>
-            </a>
+            </Link>
             <Link
               to="/case-studies"
               className="inline-flex items-center gap-2 text-sm mt-0 transition-colors duration-200"

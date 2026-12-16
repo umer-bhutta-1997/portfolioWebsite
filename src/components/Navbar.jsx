@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 
 function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -11,15 +12,13 @@ function Navbar() {
   }, []);
 
   const navLinks = [
-    { href: "#about", label: "About" },
-    { href: "#projects", label: "Work" },
-    { href: "#skills", label: "Stack" },
-    { href: "#experience", label: "Experience" },
-    { href: "#services", label: "Services" },
-    { href: "#contact", label: "Contact" },
-    { href: "#architectures", label: "Architectures" },
-    { href: "/blogs", label: "Blogs" },
+    { href: "/#services", label: "Services" },
     { href: "/case-studies", label: "Case Studies" },
+    { href: "/#projects", label: "Projects" },
+    { href: "/#skills", label: "Skills" },
+    { href: "/blogs", label: "Blog" },
+    { href: "/#about", label: "About" },
+    { href: "/contact", label: "Contact" },
   ];
 
   return (
@@ -38,7 +37,7 @@ function Navbar() {
     >
       <div className="max-w-6xl mx-auto px-5 py-4 flex justify-between items-center">
         {/* Logo */}
-        <a href="/" className="flex items-center gap-3 group">
+        <Link to="/" className="flex items-center gap-3 group">
           <div
             className="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-black text-black transition-all duration-200 group-hover:scale-105"
             style={{ background: "#ffffff" }}
@@ -48,18 +47,18 @@ function Navbar() {
           <span className="text-white font-bold text-base tracking-tight hidden sm:block">
             Umer Bhutta
           </span>
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-1">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
-              href={link.href}
+              to={link.href}
               className="px-3 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all duration-200"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -67,7 +66,7 @@ function Navbar() {
         <a
           href="/UmerBhutta_AL_NLP_resume.pdf"
           download="Muhammad-Umer-Bhutta-Resume.pdf"
-          className="hidden md:flex items-center gap-2 btn-ghost text-sm py-2 px-4"
+          className="hidden lg:flex items-center gap-2 btn-ghost text-sm py-2 px-4"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -80,8 +79,9 @@ function Navbar() {
         {/* Mobile Menu Toggle */}
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden flex flex-col gap-1.5 p-2 group"
+          className="lg:hidden flex flex-col gap-1.5 p-2 group"
           aria-label="Toggle menu"
+          aria-expanded={isMobileMenuOpen}
         >
           <span
             className={`block w-5 h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? "rotate-45 translate-y-2" : ""}`}
@@ -98,19 +98,19 @@ function Navbar() {
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div
-          className="md:hidden border-t"
+          className="lg:hidden border-t"
           style={{ borderColor: "rgba(255,255,255,0.07)", background: "rgba(8,8,8,0.97)" }}
         >
           <nav className="max-w-6xl mx-auto px-5 py-4 flex flex-col gap-1">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
-                href={link.href}
+                to={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="px-3 py-3 text-sm text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-all"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
             <a
               href="/UmerBhutta_AL_NLP_resume.pdf"

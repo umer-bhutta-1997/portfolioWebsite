@@ -1,5 +1,5 @@
 # Prompt Engineering 101: Best Practices for Crafting Effective Queries
-![Prompt engineering 101](/prompt-engineering-101.png)
+![Prompt engineering 101](/prompt-engineering-101.jpg)
 Large Language Models (LLMs) like OpenAI’s **GPT-4**, Meta’s **LLaMA 3**, and Google DeepMind’s **Gemma** have opened up new possibilities – but getting the best results from them isn’t as simple as asking a question. This is where **prompt engineering** comes in. In this post, we’ll demystify prompt engineering fundamentals and explore key techniques (chain-of-thought, few-shot, zero-shot, role-based prompts, instruction tuning) with examples. The goal is to help developers, students, and professionals craft queries that these models understand and respond to effectively. We’ll also compare how these techniques perform across GPT-4, LLaMA 3, and Gemma. The tone here is casual and instructional – think of it as a friendly guide to communicating with your AI partner.
 
 ## What is Prompt Engineering?

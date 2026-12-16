@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import caseStudies from "../case_studies/case_studies.json";
+import { productionWork as caseStudies } from "../caseStudies";
 
 function useReveal(delay = 0) {
   const ref = useRef(null);
@@ -37,8 +37,12 @@ function getSectorColor(sector) {
   return key ? sectorColors[key] : "#6b7280";
 }
 
-// Show 4 featured case studies on homepage (most recent first)
-const featured = [...caseStudies].reverse().slice(0, 4);
+const featured = [
+  "government-directive-intelligence-rag",
+  "document-intelligence-ocr-pipeline",
+  "ai-agent-rpa-code-generation",
+  "vision-based-desktop-automation",
+].map((slug) => caseStudies.find((study) => study.slug === slug));
 
 export default function CaseStudiesPreview() {
   const headerRef = useReveal(0);
@@ -71,7 +75,7 @@ export default function CaseStudiesPreview() {
               onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
               onMouseLeave={(e) => (e.currentTarget.style.color = "#6b7280")}
             >
-              View all 8 case studies
+              View all {caseStudies.length} case studies
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
                 className="transition-transform duration-200 group-hover:translate-x-1">
                 <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
@@ -102,7 +106,8 @@ export default function CaseStudiesPreview() {
                   <div className="overflow-hidden" style={{ height: 160 }}>
                     <img
                       src={image}
-                      alt={title}
+                      alt=""
+                      loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       style={{ filter: "grayscale(20%) brightness(0.7)" }}
                     />
@@ -194,7 +199,7 @@ export default function CaseStudiesPreview() {
               e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
             }}
           >
-            View all 8 case studies
+            View all {caseStudies.length} case studies
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
             </svg>

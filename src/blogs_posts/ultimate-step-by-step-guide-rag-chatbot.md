@@ -1,5 +1,5 @@
 # Building a Retrieval-Augmented Generation (RAG) Chatbot from Scratch
-![Image Not Found](/blog_image_1.png "Optional title")
+![Image Not Found](/blog_image_1.jpg "Optional title")
 
 ## Introduction
 
