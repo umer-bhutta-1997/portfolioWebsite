@@ -45,7 +45,7 @@ function ArticleFooter({ post }) {
         <img src="/picture.jpg" alt={PERSON} width="56" height="56" loading="lazy" className="w-14 h-14 rounded-full object-cover" />
         <p className="text-sm text-gray-400 leading-relaxed">
           <Link to="/#about" className="text-white font-semibold hover:underline">{PERSON}</Link> is an AI engineer
-          in Islamabad with a Master&apos;s in Artificial Intelligence.{" "}
+          in Islamabad.{" "}
           <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="text-gray-300 underline underline-offset-2 hover:text-white">
             Connect on LinkedIn
           </a>

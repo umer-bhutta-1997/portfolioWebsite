@@ -3,5 +3,12 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/UmerBhutta_AL_NLP_resume.pdf",
+      "destination": "/Umer-Bhutta-AI-Engineer-Resume.pdf",
+      "permanent": true
+    }
+  ]
 }

@@ -21,33 +21,48 @@ function Reveal({ className = "", ...props }) {
 
 const experiences = [
   {
-    title: "Software Engineer — AI",
+    title: "Lead AI Engineer, Government Projects",
+    company: "Autosphere.ai with MMx, for the Pakistan Digital Authority (PDA)",
+    period: "2025 — Present",
+    type: "Client Project",
+    current: true,
+    responsibilities: [
+      "Lead AI architecture and technical direction for government AI systems with strict rules on privacy and reliability.",
+      "Designed decision-support systems that let leadership ask questions in plain language and get answers with citations.",
+      "Built hybrid search with Elasticsearch and vector embeddings across structured records and documents.",
+      "Designed multi-agent workflows that plan, call tools and complete multi-step processes.",
+      "Added guardrails and evaluation that keep answers tied to the source data.",
+      "Mentor engineers on AI system design, retrieval and production deployment.",
+    ],
+    tags: ["RAG", "Elasticsearch", "Multi-agent systems", "Guardrails", "OCR", "Evaluation"],
+  },
+  {
+    title: "AI Engineer, Lead AI and Automation",
     company: "Autosphere.ai",
     period: "March 2024 — Present",
     type: "Full-Time",
     current: true,
     responsibilities: [
-      "Designed and deployed modular AI agent workflows leveraging LLMs, SLMs, and VLMs to automate RPA tasks across enterprise operations.",
-      "Engineered scalable AI systems integrating OpenAI-compatible APIs, LangChain-based orchestration, and autonomous agent logic for task decomposition and execution.",
-      "Built GenAI pipelines for document parsing, structured data generation, and knowledge grounding — enhancing information accuracy and traceability.",
-      "Developed reusable SDKs for internal automation workflows, streamlining LLM and vision model integration into the product ecosystem.",
-      "Collaborated on system-level architecture to integrate AI with backend services, ensuring reliability, observability, and maintainability in production.",
+      "Built fine-tuning pipelines and adapted vision models to read documents in Urdu and Arabic.",
+      "Built desktop automation that combines computer vision, OCR and language models to find and use what is on screen.",
+      "Developed tools that write, modernize and improve RPA workflows from plain-language instructions.",
+      "Designed modular agent workflows with large, small and vision language models for enterprise RPA.",
+      "Built SDKs and pipelines for document parsing and structured data generation.",
     ],
-    tags: ["LangChain", "OpenAI", "RPA", "LLMs", "VLMs", "Python"],
+    tags: ["Fine-tuning", "Vision models", "Urdu and Arabic OCR", "RPA", "LangChain", "Python"],
   },
   {
     title: "Senior AI Engineer",
     company: "Rawa'a",
     period: "Oct 2024 — Jan 2025",
-    type: "Part-Time",
+    type: "Part-Time, Remote",
     current: false,
     responsibilities: [
-      "Led architectural improvements in stock price forecasting models using PyTorch and advanced LSTM variants — increasing prediction accuracy by 28%.",
-      "Designed a deep learning ensemble pipeline incorporating technical indicators, news sentiment, and historical time series for robust market forecasting.",
-      "Built an AI agent framework for automated feature extraction, data quality assessment, and experiment tracking.",
-      "Integrated advanced regularization, early stopping, and time-aware validation techniques to improve model generalization in volatile markets.",
+      "Improved stock forecasting accuracy by 28% with advanced LSTM models and ensembles.",
+      "Designed data pipelines that combine price history, news sentiment and technical indicators.",
+      "Built internal tools for experiment tracking, feature engineering and model validation.",
     ],
-    tags: ["PyTorch", "LSTM", "Time Series", "Ensemble Models", "NLP"],
+    tags: ["PyTorch", "LSTM", "Time series", "Ensembles", "Sentiment analysis"],
   },
   {
     title: "ML Engineer",
@@ -56,19 +71,17 @@ const experiences = [
     type: "Full-Time",
     current: false,
     responsibilities: [
-      "Delivered MVPs across NLP, computer vision, and analytics — chatbots, document classifiers, and vision-based quality inspection tools.",
-      "Built scalable AI pipelines using TensorFlow, PyTorch, and Docker, deploying real-time inference services in cloud and on-premise environments.",
-      "Developed interactive dashboards and BI tools using Tableau and pandas to visualize model outputs and drive data-informed decisions.",
-      "Led cross-functional prototyping and deployment for clients in fintech, retail, and healthcare — ensuring fast iteration and stakeholder alignment.",
-      "Specialized in fine-tuning transformer-based models and integrating them into frontend/backend systems for client demos.",
+      "Delivered chatbots, document classifiers and vision-based inspection tools for fintech, retail and healthcare clients.",
+      "Built machine learning pipelines and real-time inference services with Docker, in the cloud and on client servers.",
+      "Fine-tuned transformer models and built them into working applications.",
+      "Built dashboards that helped clients see and use model results.",
     ],
-    tags: ["TensorFlow", "PyTorch", "Docker", "NLP", "Computer Vision", "Tableau"],
+    tags: ["TensorFlow", "PyTorch", "Docker", "NLP", "Computer vision", "Tableau"],
   },
 ];
 
 const education = [
-  { degree: "Master's in Artificial Intelligence", school: "FAST-NUCES, Islamabad", period: "2021 — 2023" },
-  { degree: "Bachelor of Electrical Engineering (Telecom)", school: "NUST, Islamabad", period: "2015 — 2019" },
+  { degree: "Bachelor of Electrical Engineering (Telecommunications)", school: "NUST, Islamabad", period: "2015 — 2019" },
 ];
 
 const research = [
@@ -130,7 +143,7 @@ export default function Experience() {
                 <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
                   <div>
                     <h3 className="text-white font-bold text-lg leading-tight">{exp.title}</h3>
-                    <p className="text-gray-500 text-sm mt-0.5">
+                    <p className="text-gray-400 text-sm mt-0.5">
                       {exp.company}
                       <span className="mx-2">·</span>
                       <span
@@ -143,15 +156,15 @@ export default function Experience() {
                   </div>
                   <div className="flex items-center gap-2">
                     {exp.current && <span className="status-dot green" />}
-                    <span className="text-gray-600 text-sm font-mono">{exp.period}</span>
+                    <span className="text-gray-400 text-sm font-mono">{exp.period}</span>
                   </div>
                 </div>
 
                 {/* Responsibilities */}
                 <ul className="space-y-2 mb-4">
                   {exp.responsibilities.map((r, j) => (
-                    <li key={j} className="flex gap-3 text-sm text-gray-400 leading-relaxed">
-                      <span className="text-gray-700 mt-1.5 flex-shrink-0">—</span>
+                    <li key={j} className="flex gap-3 text-sm text-gray-300 leading-relaxed">
+                      <span className="text-gray-500 flex-shrink-0">—</span>
                       <span>{r}</span>
                     </li>
                   ))}

@@ -6,7 +6,7 @@ const NAME = "Umer Bhutta";
 
 const staticPages = {
   "/": {
-    title: `${NAME} | AI Engineer for RAG, LLM Agents & Automation`,
+    title: `${NAME} | Lead AI Engineer for RAG, AI Agents & Automation`,
     description:
       "Muhammad Umer Bhutta is an AI engineer building production RAG systems, LLM agents, document intelligence and automation. Available for remote projects.",
   },

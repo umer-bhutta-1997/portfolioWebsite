@@ -16,7 +16,7 @@ export default function Hero() {
     { value: `${experience}+`, label: "years in AI engineering" },
     { value: "50+", label: "AI systems and automations delivered" },
     { value: "15+", label: "language and vision models deployed" },
-    { value: "Master's", label: "in Artificial Intelligence, FAST-NUCES" },
+    { value: "Lead", label: "AI engineer on Pakistan Digital Authority projects" },
   ];
 
   return (
@@ -48,7 +48,7 @@ export default function Hero() {
           </div>
 
           <p className="text-lg md:text-xl text-gray-300 font-medium mb-4">
-            Muhammad Umer Bhutta, AI Engineer
+            Muhammad Umer Bhutta, Lead AI Engineer
           </p>
           <h1
             className="font-black text-white tracking-tight max-w-4xl"

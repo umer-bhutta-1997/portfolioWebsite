@@ -45,6 +45,39 @@ const services = [
   },
 ];
 
+const alsoHelp = [
+  {
+    title: "Urdu and Arabic documents",
+    text: "Reading scans and forms that ordinary OCR gets wrong, including pages that mix scripts.",
+    to: "/case-studies/document-intelligence-ocr-pipeline",
+  },
+  {
+    title: "AI on your own servers",
+    text: "Open models running inside your network, for data that can't go to an outside provider.",
+    to: "/case-studies/local-llm-benchmark-story-factory",
+  },
+  {
+    title: "Customer and sales assistants",
+    text: "Chatbots that know your products, answer from real data and hand over to a person.",
+    to: "/case-studies/ai-sales-concierge-luxury-watches",
+  },
+  {
+    title: "Public sector AI",
+    text: "Decision support with citations, access control and a record of every answer.",
+    to: "/case-studies/government-directive-intelligence-rag",
+  },
+  {
+    title: "Forecasting",
+    text: "Predictions from time series, tested on periods the model has never seen.",
+    to: "/#experience",
+  },
+  {
+    title: "Architecture and team guidance",
+    text: "A review of your AI design, or ongoing technical direction for your engineers.",
+    to: "/contact#call",
+  },
+];
+
 const steps = [
   { title: "Understand", text: "We agree on the problem, the data, and how a good result will be measured." },
   { title: "Prove", text: "I build a narrow working version and test it on your real examples." },
@@ -78,6 +111,18 @@ export default function Services() {
             </Link>
           ))}
         </div>
+
+        <h2 className="text-white font-black text-2xl sm:text-3xl mb-8 tracking-tight">I can also help with</h2>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6 mb-20">
+          {alsoHelp.map(({ title, text, to }) => (
+            <li key={title} className="border-t border-white/15 pt-4">
+              <Link to={to} className="text-white font-bold underline underline-offset-4 decoration-white/30 hover:decoration-white">
+                {title}
+              </Link>
+              <p className="text-gray-400 text-sm leading-relaxed mt-1">{text}</p>
+            </li>
+          ))}
+        </ul>
 
         <h2 className="text-white font-black text-2xl sm:text-3xl mb-8 tracking-tight">How a project runs</h2>
         <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
